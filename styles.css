@@ -246,7 +246,7 @@ ul{margin:0; padding:0; list-style:none}
   font-family:var(--serif-kr); font-size:12.5px; font-weight:600; fill:currentColor;
   text-anchor:middle; letter-spacing:.02em;
 }
-.stamp-sub{font-family:var(--serif-en); font-size:9px; letter-spacing:.18em; fill:currentColor; text-anchor:middle; opacity:.85}
+.stamp-sub{font-family:var(--serif-en); font-size:8.5px; letter-spacing:.1em; fill:currentColor; text-anchor:middle; opacity:.85}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 .scroll-cue{
