@@ -465,8 +465,10 @@ ul{margin:0; padding:0; list-style:none}
 .visit-map{padding:12px 12px 0}
 .visit-map .shot-btn{max-width:600px; margin-inline:auto}
 .visit-map .shot-btn img{border-radius:1px}
-.visit-body{padding:30px 34px 34px}
-.visit-body h3{font-family:var(--serif-kr); font-size:21px; font-weight:600; color:var(--navy); margin-bottom:20px}
+.visit-body{padding:34px 34px 34px}
+.visit-body h3{font-family:var(--serif-kr); font-size:21px; font-weight:600; color:var(--navy); margin-bottom:18px}
+.visit-note{font-size:14px; line-height:1.75; color:#3B4252; margin-bottom:20px; word-break:keep-all}
+.visit-note b{color:var(--navy); font-weight:600}
 .visit-info > div{display:grid; grid-template-columns:72px 1fr; gap:12px; padding:12px 0; border-top:1px solid var(--line); align-items:baseline}
 .visit-info dt{font-size:12px; letter-spacing:.1em; color:var(--gold); padding-top:2px}
 .visit-info dd{font-size:14.5px; color:var(--text); line-height:1.6; word-break:keep-all}
