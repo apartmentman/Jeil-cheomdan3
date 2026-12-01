@@ -232,6 +232,7 @@ ul{margin:0; padding:0; list-style:none}
 .hero-open-sub{display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-size:12.5px; color:rgba(255,255,255,.86)}
 .hero-open-sub b{color:#fff; font-weight:600}
 .hero-open-sub .ho-dim{color:rgba(255,255,255,.6)}
+.hero-open-sub .ho-short{display:none; color:rgba(255,255,255,.6)}
 
 /* 스탬프 */
 .stamp{
@@ -782,9 +783,11 @@ ul{margin:0; padding:0; list-style:none}
   .hero-open{margin-top:12px; gap:8px}
   .hero-open-main{font-size:11.5px; letter-spacing:.06em; padding:7px 13px; gap:7px}
   .hero-open-sub{font-size:11.5px; gap:6px}
-  .hero-open-sub .ho-dim{width:100%; font-size:11px}
-  .hero-facts{margin-top:22px}
-  .hero-cta{margin-top:22px}
+  .hero-open-sub .ho-dim{display:none}
+  .hero-open-sub .ho-short{display:inline}
+  .hero-open-sub .ho-short{color:rgba(255,255,255,.6); font-size:10.5px}
+  .hero-facts{margin-top:22px; gap:14px 0}
+  .hero-cta{margin-top:16px}
   .stamp-center{font-size:11px}
   .strip-item p{font-size:12.5px}
   .strip-en{font-size:9.5px; letter-spacing:.22em}
