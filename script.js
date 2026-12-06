@@ -111,30 +111,7 @@
     });
   });
 
-  /* ---------------- 달력 / 시간 ---------------- */
-  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
-  var TIMES = (function () {
-    var out = [];
-    for (var m = 10 * 60; m <= 18 * 60; m += 30) {
-      var h = Math.floor(m / 60);
-      var mi = m % 60;
-      out.push((h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi);
-    }
-    return out;
-  })();
-
-  function pad2(n) { return n < 10 ? '0' + n : String(n); }
-  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
-  function sameDay(a, b) {
-    return !!a && !!b &&
-      a.getFullYear() === b.getFullYear() &&
-      a.getMonth() === b.getMonth() &&
-      a.getDate() === b.getDate();
-  }
-  function formatVisit(date, time) {
-    return date.getFullYear() + '년 ' + (date.getMonth() + 1) + '월 ' + date.getDate() +
-      '일 (' + DOW[date.getDay()] + ') ' + time;
-  }
+  /* ---------------- 연락처 자동 포맷 ---------------- */
   function formatPhone(raw) {
     var d = String(raw).replace(/[^0-9]/g, '').slice(0, 11);
     if (!d) return '';
@@ -152,154 +129,6 @@
     if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
     return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7, 11);
   }
-
-  var today = startOfDay(new Date());
-  var state = {
-    viewYear: today.getFullYear(),
-    viewMonth: today.getMonth(),
-    selectedDate: null,
-    selectedTime: null
-  };
-
-  var calTitle = document.getElementById('calTitle');
-  var calGrid = document.getElementById('calGrid');
-  var prevMonthBtn = document.getElementById('prevMonth');
-  var nextMonthBtn = document.getElementById('nextMonth');
-  var timeGrid = document.getElementById('timeGrid');
-  var timeHint = document.getElementById('timeHint');
-  var visitSummary = document.getElementById('visitSummary');
-  var visitSummaryText = document.getElementById('visitSummaryText');
-
-  function renderCalendar() {
-    var y = state.viewYear;
-    var m = state.viewMonth;
-    calTitle.textContent = y + '년 ' + (m + 1) + '월';
-    prevMonthBtn.disabled = (y === today.getFullYear() && m === today.getMonth());
-
-    var firstDow = new Date(y, m, 1).getDay();
-    var daysInMonth = new Date(y, m + 1, 0).getDate();
-    var frag = document.createDocumentFragment();
-    var i;
-
-    for (i = 0; i < firstDow; i++) {
-      var blank = document.createElement('span');
-      blank.className = 'cal-blank';
-      blank.setAttribute('aria-hidden', 'true');
-      frag.appendChild(blank);
-    }
-
-    for (var d = 1; d <= daysInMonth; d++) {
-      var date = new Date(y, m, d);
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'cal-day';
-      btn.textContent = String(d);
-
-      var dow = date.getDay();
-      if (dow === 0) btn.classList.add('sun');
-      if (dow === 6) btn.classList.add('sat');
-
-      var label = (m + 1) + '월 ' + d + '일 ' + DOW[dow] + '요일';
-      if (date.getTime() === today.getTime()) {
-        btn.classList.add('today');
-        label = (m + 1) + '월 ' + d + '일 오늘';
-      }
-      btn.setAttribute('aria-label', label);
-
-      if (date.getTime() < today.getTime()) {
-        btn.disabled = true;
-        btn.setAttribute('aria-disabled', 'true');
-      }
-      if (sameDay(date, state.selectedDate)) {
-        btn.classList.add('selected');
-        btn.setAttribute('aria-pressed', 'true');
-      }
-      frag.appendChild(btn);
-    }
-
-    calGrid.textContent = '';
-    calGrid.appendChild(frag);
-  }
-
-  function isTimePast(t) {
-    if (!state.selectedDate) return false;
-    if (!sameDay(state.selectedDate, today)) return false;
-    var parts = t.split(':');
-    var now = new Date();
-    return (Number(parts[0]) * 60 + Number(parts[1])) <= (now.getHours() * 60 + now.getMinutes());
-  }
-
-  function renderTimes() {
-    var hasDate = !!state.selectedDate;
-    timeGrid.textContent = '';
-    var frag = document.createDocumentFragment();
-
-    for (var i = 0; i < TIMES.length; i++) {
-      var t = TIMES[i];
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'time';
-      btn.textContent = t;
-      btn.setAttribute('data-time', t);
-
-      if (!hasDate) {
-        btn.disabled = true;
-        btn.setAttribute('aria-disabled', 'true');
-      } else if (isTimePast(t)) {
-        btn.disabled = true;
-        btn.setAttribute('aria-disabled', 'true');
-        btn.title = '지난 시간입니다';
-      }
-      if (state.selectedTime === t) {
-        btn.classList.add('selected');
-        btn.setAttribute('aria-pressed', 'true');
-      }
-      frag.appendChild(btn);
-    }
-    timeGrid.appendChild(frag);
-
-    timeHint.textContent = hasDate ? '10:00 ~ 18:00 · 30분 단위' : '날짜를 먼저 선택해 주세요';
-  }
-
-  function updateSummary() {
-    if (state.selectedDate && state.selectedTime) {
-      visitSummaryText.textContent = formatVisit(state.selectedDate, state.selectedTime);
-      visitSummary.classList.remove('is-empty');
-    } else {
-      visitSummaryText.textContent = '날짜와 시간을 선택해 주세요';
-      visitSummary.classList.add('is-empty');
-    }
-  }
-
-  calGrid.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.cal-day') : null;
-    if (!btn || btn.disabled) return;
-    state.selectedDate = new Date(state.viewYear, state.viewMonth, Number(btn.textContent));
-    renderCalendar();
-    renderTimes();
-    updateSummary();
-    hideError('errDate');
-  });
-
-  timeGrid.addEventListener('click', function (e) {
-    var btn = e.target.closest ? e.target.closest('.time') : null;
-    if (!btn || btn.disabled) return;
-    state.selectedTime = btn.getAttribute('data-time');
-    renderTimes();
-    updateSummary();
-    hideError('errDate');
-  });
-
-  prevMonthBtn.addEventListener('click', function () {
-    state.viewMonth -= 1;
-    if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear -= 1; }
-    renderCalendar();
-  });
-  nextMonthBtn.addEventListener('click', function () {
-    state.viewMonth += 1;
-    if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear += 1; }
-    renderCalendar();
-  });
 
   /* ---------------- 입력 필드 ---------------- */
   var form = document.getElementById('reserveForm');
@@ -369,7 +198,6 @@
     hideError('errName');
     hideError('errPhone');
     hideError('errConsent');
-    hideError('errDate');
     nameInput.removeAttribute('aria-invalid');
     phoneInput.removeAttribute('aria-invalid');
   }
@@ -422,13 +250,12 @@
   }
 
   function mailtoLink(p) {
-    var subject = AGENCY_SUBJECT + ' - ' + p['이름'] + ' / ' + p['방문일시'];
+    var subject = AGENCY_SUBJECT + ' - ' + p['이름'];
     var lines = [
       '이름: ' + p['이름'],
       '연락처: ' + p['연락처'],
-      '방문일시: ' + p['방문일시'],
       '',
-      '위와 같이 방문예약을 신청합니다.'
+      '위와 같이 방문예약을 신청합니다. 희망 방문 일정은 전화로 안내받겠습니다.'
     ];
     return 'mailto:' + NOTIFICATION_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
@@ -494,8 +321,7 @@
   function renderModalDetails(payload) {
     var rows = [
       ['이름', payload['이름']],
-      ['연락처', payload['연락처']],
-      ['방문일시', payload['방문일시']]
+      ['연락처', payload['연락처']]
     ];
     modalDetails.textContent = '';
     for (var i = 0; i < rows.length; i++) {
@@ -534,7 +360,7 @@
     if (result.status === 'sent') {
       modalIcon.classList.remove('is-warn');
       modalTitle.textContent = '방문예약 신청이 완료되었습니다';
-      modalSub.textContent = '담당자가 확인 후 연락드리겠습니다.';
+      modalSub.textContent = '담당자가 확인 후 바로 연락드려 방문 일정을 안내해 드리겠습니다.';
       modalNote.hidden = true;
       modalNote.textContent = '';
       modalInfo.textContent = '문의 ' + SALES_PHONE;
@@ -571,16 +397,6 @@
     var ok = true;
     var firstBad = null;
 
-    if (!state.selectedDate) {
-      showError('errDate', '방문 날짜를 먼저 선택해 주세요.');
-      ok = false;
-      firstBad = firstBad || calGrid;
-    } else if (!state.selectedTime) {
-      showError('errDate', '방문 시간을 선택해 주세요.');
-      ok = false;
-      firstBad = firstBad || timeGrid;
-    }
-
     if (name.length < 2) {
       showError('errName', '이름을 2자 이상 입력해 주세요.');
       nameInput.setAttribute('aria-invalid', 'true');
@@ -607,15 +423,12 @@
 
     if (!ok) {
       if (firstBad && firstBad.focus) firstBad.focus();
-      setConsentState();
       return;
     }
 
-    var visitAt = formatVisit(state.selectedDate, state.selectedTime);
     var payload = {
       '이름': name,
       '연락처': formatPhone(digits),
-      '방문일시': visitAt,
       '개인정보동의': '동의',
       '_subject': AGENCY_SUBJECT,
       '_template': 'table',
@@ -629,7 +442,7 @@
 
     sendNotification(payload).then(function (result) {
       submitting = false;
-      submitBtn.disabled = false;
+      submitBtn.disabled = consentNo.checked;
       submitBtn.textContent = originalLabel;
       setModalState(result, payload);
       openModal();
@@ -659,9 +472,4 @@
       pre.src = img.getAttribute('src');
     });
   });
-
-  /* ---------------- 초기화 ---------------- */
-  renderCalendar();
-  renderTimes();
-  updateSummary();
 })();

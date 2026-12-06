@@ -488,7 +488,12 @@ ul{margin:0; padding:0; list-style:none}
 }
 .form-head{padding-bottom:22px; border-bottom:1px solid var(--line); margin-bottom:26px}
 .form-head h3{font-family:var(--serif-kr); font-size:23px; font-weight:600; color:var(--navy)}
-.form-head p{font-size:12.5px; color:var(--muted); margin-top:6px}
+.form-head p{font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.65; word-break:keep-all}
+.form-easy{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0}
+.form-easy li{
+  font-size:11.5px; letter-spacing:.02em; color:var(--navy); background:var(--paper);
+  border:1px solid var(--line); padding:7px 12px;
+}
 .form-block{border:0; margin-bottom:26px}
 .form-block legend{
   font-size:12px; letter-spacing:.14em; color:var(--gold); margin-bottom:14px; padding:0;
