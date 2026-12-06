@@ -871,6 +871,9 @@ section[id], div[id], form[id]{scroll-margin-top:calc(var(--header-h) + var(--no
 }
 
 /* 오픈 안내 바 — 좁은 화면 2줄 */
+@media (max-width:560px){
+  .hero-open-main{flex-wrap:wrap; row-gap:5px}
+}
 @media (max-width:760px){
   :root{--notice-h:54px}
   .open-notice-inner{flex-direction:column; justify-content:center; gap:2px; font-size:11px}
