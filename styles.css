@@ -237,6 +237,56 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   max-width:900px;margin:clamp(14px,2vw,20px) auto 0;
   font-size:11.5px;line-height:1.7;color:#8b99ac;text-align:center;
 }
+.shot-cap{
+  margin-top:9px;text-align:center;
+  font-size:clamp(12px,1.3vw,13.5px);font-weight:700;color:var(--ink);
+  letter-spacing:-.02em;
+}
+.shot + .shot{margin-top:clamp(14px,2.2vw,22px)}
+
+/* 조경특화 */
+.land{max-width:900px;margin:clamp(26px,4vw,46px) auto 0;text-align:center}
+.land-top{
+  display:inline-block;padding:9px 18px;border-radius:999px;
+  background:#f3faf4;border:1px solid #d8ebdc;color:var(--green-d);
+  font-size:clamp(12px,1.35vw,13.5px);font-weight:800;letter-spacing:-.02em;
+}
+.land-top em{font-style:normal;margin-left:6px;color:#75907c;font-weight:700}
+.land-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(10px,1.6vw,16px);margin-top:clamp(12px,1.8vw,18px);
+}
+.land-fig{
+  margin:0;min-width:0;overflow:hidden;
+  border:1px solid var(--line-2);border-radius:12px;background:#fff;
+}
+.land-fig img{display:block;width:100%;height:auto}
+
+/* 커뮤니티: 도면 + 이미지컷 */
+.fac{
+  display:grid;grid-template-columns:1.1fr .9fr;
+  gap:clamp(12px,1.8vw,20px);align-items:start;
+  max-width:900px;margin:clamp(24px,3.4vw,38px) auto 0;
+}
+.fac-plan{margin:0;min-width:0}
+.fac-plan .ph{
+  background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.fac-plan img{display:block;width:100%;height:auto}
+.fac-plan figcaption{
+  margin-top:9px;text-align:center;
+  font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.02em;
+}
+.fac-shots{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.3vw,12px);min-width:0}
+.fac-shots figure{margin:0;min-width:0}
+.fac-shots img{
+  display:block;width:100%;aspect-ratio:2/1;object-fit:cover;
+  border:1px solid var(--line-2);border-radius:10px;background:#f2f6fb;
+}
+.fac-shots figcaption{
+  margin-top:6px;text-align:center;
+  font-size:11.5px;font-weight:600;color:#6b7a90;letter-spacing:-.01em;
+}
 
 /* ---------- 7. 평면도 ---------- */
 .plans{
@@ -499,6 +549,10 @@ body.modal-open{overflow:hidden}
   .grid-3 .icard{display:flex;flex-direction:column}
   .icard.fit .ph{aspect-ratio:auto;background:#fff}
   .icard.fit .ph img{height:auto}
+  .land-grid{grid-template-columns:1fr}
+  .fac{grid-template-columns:1fr}
+  .fac-shots{gap:8px}
+  .fac-shots figcaption{font-size:11px}
   .plan figcaption{font-size:12.5px}
   .plan figcaption b{font-size:15px}
 }
