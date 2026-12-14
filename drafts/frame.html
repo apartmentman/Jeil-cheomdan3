@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>viewport preview (temporary)</title>
+<style>html,body{margin:0;padding:0;background:#fff}iframe{border:0;display:block;background:#fff}</style>
+</head>
+<body>
+<iframe id="f" title="preview" src="../index.html"></iframe>
+<script>
+  var p = new URLSearchParams(location.search);
+  var f = document.getElementById('f');
+  f.width = Number(p.get('w') || 1440);
+  f.height = Number(p.get('h') || 900);
+  if (p.get('hash')) f.src = '../index.html#' + p.get('hash');
+</script>
+</body>
+</html>
