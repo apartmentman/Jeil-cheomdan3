@@ -84,7 +84,12 @@
       WEEKDAY[d.getDay()] + ')';
   }
 
-  /* ---------------- 방문 희망시간 (버튼 탭) ---------------- */
+  /* ---------------- 방문 희망시간 (선택 창 + 30분 단위) ---------------- */
+  var timeModal = document.getElementById('timeModal');
+  var timeModalClose = document.getElementById('timeModalClose');
+  var timeTrigger = document.getElementById('timeTrigger');
+  var timeTriggerText = document.getElementById('timeTriggerText');
+  var timeClearBtn = document.getElementById('timeClearBtn');
   var timeBtns = Array.prototype.slice.call(document.querySelectorAll('.tbtn'));
   function setTime(value) {
     timeBtns.forEach(function (b) {
@@ -92,11 +97,33 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     if (timeInput) timeInput.value = value;
+    if (timeTrigger && timeTriggerText) {
+      if (value) {
+        timeTriggerText.textContent = value;
+        timeTrigger.classList.add('has-val');
+      } else {
+        timeTriggerText.textContent = '시간을 선택하세요';
+        timeTrigger.classList.remove('has-val');
+      }
+    }
+  }
+  if (timeTrigger && timeModal) {
+    timeTrigger.addEventListener('click', function () { openModal(timeModal); });
+  }
+  if (timeModalClose && timeModal) {
+    timeModalClose.addEventListener('click', function () { closeModal(timeModal); });
+  }
+  if (timeClearBtn && timeModal) {
+    timeClearBtn.addEventListener('click', function () {
+      setTime('');
+      closeModal(timeModal);
+    });
   }
   timeBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var v = btn.getAttribute('data-time');
-      setTime(btn.getAttribute('aria-pressed') === 'true' ? '' : v);
+      setTime(v);
+      closeModal(timeModal);
     });
   });
 
@@ -151,25 +178,48 @@
     phoneInput.removeAttribute('aria-invalid');
   }
 
-  /* ---------------- 모달 공통 ---------------- */
+  /* ---------------- 모달 공통 (뒤로가기 시 창만 닫힘) ---------------- */
   var openModalEl = null;
   var lastFocused = null;
+  var modalHistoryPushed = false;
 
   function openModal(el) {
+    if (!el) return;
     lastFocused = document.activeElement;
     el.hidden = false;
     openModalEl = el;
     document.body.classList.add('modal-open');
+    if (window.history && window.history.pushState) {
+      try {
+        window.history.pushState({ modal: el.id }, '', window.location.href);
+        modalHistoryPushed = true;
+      } catch (err) {
+        modalHistoryPushed = false;
+      }
+    }
     var first = el.querySelector('button, a[href]');
     if (first) first.focus();
   }
-  function closeModal(el) {
+  function closeModal(el, fromPopstate) {
     if (!el || el.hidden) return;
     el.hidden = true;
     openModalEl = null;
     document.body.classList.remove('modal-open');
+    if (!fromPopstate && modalHistoryPushed && window.history && window.history.state && window.history.state.modal === el.id) {
+      modalHistoryPushed = false;
+      window.history.back();
+    } else {
+      modalHistoryPushed = false;
+    }
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
+
+  window.addEventListener('popstate', function () {
+    if (openModalEl && !openModalEl.hidden) {
+      modalHistoryPushed = false;
+      closeModal(openModalEl, true);
+    }
+  });
 
   var policyModal = document.getElementById('policyModal');
   var policyOpen = document.getElementById('policyOpen');
@@ -193,7 +243,7 @@
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', function () { closeModal(modal); });
   if (modalConfirm) modalConfirm.addEventListener('click', function () { closeModal(modal); });
-  [policyModal, modal].forEach(function (m) {
+  [timeModal, policyModal, modal].forEach(function (m) {
     if (!m) return;
     m.addEventListener('click', function (e) {
       if (e.target === m) closeModal(m);

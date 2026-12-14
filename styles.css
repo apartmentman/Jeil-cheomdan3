@@ -370,15 +370,36 @@ input:focus,textarea:focus{
   box-shadow:0 0 0 3px rgba(70,120,190,.12);
 }
 input[aria-invalid="true"]{border-color:#e29ba2;background:#fffafb}
-.times{display:flex;flex-wrap:wrap;gap:7px}
+.time-trigger{
+  width:100%;min-height:48px;padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border:1px solid #dbe4f0;border-radius:10px;background:#fbfdff;
+  font-family:inherit;font-size:15px;color:#a6b3c4;text-align:left;cursor:pointer;
+  transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+}
+.time-trigger.has-val{color:var(--ink);font-weight:600}
+.time-trigger:hover{border-color:#b9cbe2;background:#fff}
+.time-trigger:focus-visible{outline:none;border-color:#8fb3e0;background:#fff;box-shadow:0 0 0 3px rgba(70,120,190,.12)}
+.time-trigger svg{width:18px;height:18px;flex:none;color:#6b7a90}
+.modal-time h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.time-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  margin-top:16px;
+}
 .tbtn{
-  height:38px;min-width:58px;padding:0 11px;
-  border:1px solid #dbe4f0;border-radius:9px;background:#fff;
-  font-size:13px;font-weight:600;color:#41536d;letter-spacing:0;
+  height:42px;padding:0 8px;
+  border:1px solid #dbe4f0;border-radius:10px;background:#fff;
+  font-size:14px;font-weight:600;color:#41536d;letter-spacing:0;
   cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease;
 }
 .tbtn:hover{border-color:#b9cbe2;background:#f6f9fe}
 .tbtn[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.time-clear{
+  width:100%;height:42px;margin-top:12px;
+  border:1px solid #dbe4f0;border-radius:10px;background:#f7fafe;
+  font-size:13.5px;font-weight:700;color:#5c6d84;cursor:pointer;
+}
+.time-clear:hover{background:#eef4fc}
 
 .f-consent{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
 .chk{display:inline-flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;color:#3f5270;font-weight:600}

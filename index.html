@@ -131,7 +131,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612142240">
+<link rel="stylesheet" href="styles.css?v=202612142310">
 </head>
 <body>
 
@@ -342,18 +342,11 @@
           </div>
 
           <div class="f-field">
-            <label class="fl" id="timeLabel">방문 희망시간 <span>(선택)</span></label>
-            <div class="times" role="group" aria-labelledby="timeLabel">
-              <button type="button" class="tbtn" data-time="10:00" aria-pressed="false">10:00</button>
-              <button type="button" class="tbtn" data-time="11:00" aria-pressed="false">11:00</button>
-              <button type="button" class="tbtn" data-time="12:00" aria-pressed="false">12:00</button>
-              <button type="button" class="tbtn" data-time="13:00" aria-pressed="false">13:00</button>
-              <button type="button" class="tbtn" data-time="14:00" aria-pressed="false">14:00</button>
-              <button type="button" class="tbtn" data-time="15:00" aria-pressed="false">15:00</button>
-              <button type="button" class="tbtn" data-time="16:00" aria-pressed="false">16:00</button>
-              <button type="button" class="tbtn" data-time="17:00" aria-pressed="false">17:00</button>
-              <button type="button" class="tbtn" data-time="18:00" aria-pressed="false">18:00</button>
-            </div>
+            <label class="fl" for="timeTrigger" id="timeLabel">방문 희망시간 <span>(선택)</span></label>
+            <button type="button" class="time-trigger" id="timeTrigger" aria-haspopup="dialog" aria-labelledby="timeLabel timeTriggerText">
+              <span id="timeTriggerText">시간을 선택하세요</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </button>
             <input type="hidden" id="timeInput" name="visit_time" value="">
           </div>
 
@@ -418,6 +411,37 @@
   </a>
 </div>
 
+<!-- ================= 방문 희망시간 선택 모달 ================= -->
+<div class="modal" id="timeModal" hidden>
+  <div class="modal-card modal-time" role="dialog" aria-modal="true" aria-labelledby="timeModalTitle">
+    <button class="modal-x" id="timeModalClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <h3 id="timeModalTitle">방문 희망시간 선택</h3>
+    <p class="modal-sub">원하시는 시간대를 선택해 주세요. (30분 단위)</p>
+    <div class="time-grid" role="group" aria-labelledby="timeModalTitle">
+      <button type="button" class="tbtn" data-time="10:00" aria-pressed="false">10:00</button>
+      <button type="button" class="tbtn" data-time="10:30" aria-pressed="false">10:30</button>
+      <button type="button" class="tbtn" data-time="11:00" aria-pressed="false">11:00</button>
+      <button type="button" class="tbtn" data-time="11:30" aria-pressed="false">11:30</button>
+      <button type="button" class="tbtn" data-time="12:00" aria-pressed="false">12:00</button>
+      <button type="button" class="tbtn" data-time="12:30" aria-pressed="false">12:30</button>
+      <button type="button" class="tbtn" data-time="13:00" aria-pressed="false">13:00</button>
+      <button type="button" class="tbtn" data-time="13:30" aria-pressed="false">13:30</button>
+      <button type="button" class="tbtn" data-time="14:00" aria-pressed="false">14:00</button>
+      <button type="button" class="tbtn" data-time="14:30" aria-pressed="false">14:30</button>
+      <button type="button" class="tbtn" data-time="15:00" aria-pressed="false">15:00</button>
+      <button type="button" class="tbtn" data-time="15:30" aria-pressed="false">15:30</button>
+      <button type="button" class="tbtn" data-time="16:00" aria-pressed="false">16:00</button>
+      <button type="button" class="tbtn" data-time="16:30" aria-pressed="false">16:30</button>
+      <button type="button" class="tbtn" data-time="17:00" aria-pressed="false">17:00</button>
+      <button type="button" class="tbtn" data-time="17:30" aria-pressed="false">17:30</button>
+      <button type="button" class="tbtn" data-time="18:00" aria-pressed="false">18:00</button>
+    </div>
+    <button type="button" class="time-clear" id="timeClearBtn">선택 안 함</button>
+  </div>
+</div>
+
 <!-- ================= 개인정보 동의 모달 ================= -->
 <div class="modal" id="policyModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
@@ -473,6 +497,6 @@
   </div>
 </div>
 
-<script src="script.js?v=202612142240"></script>
+<script src="script.js?v=202612142310"></script>
 </body>
 </html>
