@@ -56,14 +56,16 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   .js .reveal{opacity:1;transform:none;transition:none}
 }
 
-/* SMART IP 배지(스크립트가 좌상단 고정으로 삽입) — 헤더를 가리지 않게 좌하단으로 내린다.
-   추적 스크립트 동작은 그대로 유지된다. */
+/* SMART IP 배지(스크립트가 좌상단 고정으로 삽입) — 헤더·본문을 가리지 않도록
+   페이지 맨 아래 작은 표기로 내린다. 추적 스크립트 동작은 그대로 유지된다. */
 #smipImgDiv{
-  position:fixed!important;top:auto!important;bottom:8px!important;left:8px!important;
-  width:auto!important;height:auto!important;
-  z-index:90!important;opacity:.5;
+  position:static!important;
+  width:72px!important;height:auto!important;
+  margin:6px auto 10px!important;
+  opacity:.45;
   pointer-events:none;
 }
+#smipImgDiv img{display:block;width:72px;height:auto;margin:0 auto}
 
 /* ---------- 2. 헤더 (초슬림: 로고 + 대표번호만) ---------- */
 .hd{
@@ -480,7 +482,6 @@ body.modal-open{overflow:hidden}
   .mbar{display:grid}
   body{padding-bottom:66px}
   :root{--hd-h:52px}
-  #smipImgDiv{bottom:72px!important}
 }
 @media (max-width:780px){
   .hd-logo img{height:28px}
