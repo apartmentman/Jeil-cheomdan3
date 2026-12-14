@@ -189,7 +189,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612141220">
+<link rel="stylesheet" href="styles.css?v=202612141145">
 </head>
 <body>
 
@@ -205,9 +205,15 @@
 <header class="site-header" id="header">
   <div class="header-inner">
     <p class="header-strip">선착순 동·호지정계약 진행중</p>
-    <a class="logo" href="#top" aria-label="제일풍경채 첨단3지구 A6BL 홈">
-      <img class="logo-img" src="images/logo-pungkyungchae.png" width="678" height="384" alt="풍경채">
-      <span class="logo-sub">첨단3지구 A6BL</span>
+
+    <a class="hdr-call" href="tel:1800-6589" aria-label="전화상담 1800-6589">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      <span>전화상담</span>
+    </a>
+
+    <a class="hdr-brand" href="#top" aria-label="제일풍경채 첨단3지구 A6BL 홈">
+      <img class="hdr-emblem" src="images/logo-pungkyungchae.png" width="678" height="384" alt="풍경채">
+      <span class="hdr-name">제일풍경채 첨단3지구 <i>|</i> A6BL <i>|</i></span>
     </a>
 
     <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -219,44 +225,55 @@
       <a href="#reserve">방문예약</a>
     </nav>
 
-    <div class="header-right">
-      <a class="header-call" href="tel:1800-6589" aria-label="분양문의 1800-6589">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>
-        </svg>
-        <span class="header-call-text"><small>분양문의</small><strong>1800-6589</strong></span>
-      </a>
-      <a class="header-cta" href="#reserve">내부관람 신청</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+    <button class="hdr-menu" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
+      <span class="hdr-menu-text">메뉴</span>
+      <span class="hdr-menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
 </header>
 
 <main>
-<!-- ================= 히어로 ================= -->
+<!-- ================= 히어로 (아파트 조감 강조형) ================= -->
 <section class="hero" id="top">
-  <div class="hero-media">
-    <img src="images/hero.jpg" width="1674" height="1346" alt="제일풍경채 첨단3지구 A6BL 단지 조감도" fetchpriority="high">
-  </div>
-  <div class="hero-fade" aria-hidden="true"></div>
-
-  <div class="wrap hero-inner">
-    <span class="hero-badge"><i aria-hidden="true"></i>선착순 동·호지정 계약중</span>
-    <h1>첨단3지구,<br><em>마지막 민간분양</em></h1>
-    <p class="hero-sub">분양가상한제 적용 · 638세대 브랜드타운 · 전용 84·115·129㎡</p>
-    <div class="hero-cta">
-      <a class="btn btn-green" href="#reserve">내부관람 신청<span aria-hidden="true">→</span></a>
-      <a class="btn btn-outline" href="tel:1800-6589">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-        전화 상담 1800-6589
-      </a>
+  <div class="hero-poster">
+    <div class="hero-top">
+      <img class="hero-emblem" src="images/logo-pungkyungchae.png" width="678" height="384" alt="풍경채">
+      <p class="hero-name">제일풍경채 첨단3지구 <i>|</i> A6BL <i>|</i></p>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <h1>첨단3지구가 <span class="accent-red">확</span> 달라집니다!</h1>
+      <p class="hero-sub">광주 마지막 택지지구 · 분양가상한제 적용 638세대의 시작!</p>
     </div>
-    <p class="hero-note">매일 10:00 ~ 18:00 상담 · 100% 방문예약제</p>
-  </div>
 
-  <span class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></span>
+    <figure class="hero-visual">
+      <picture>
+        <source media="(max-width:780px)" srcset="images/hero-band-m.jpg">
+        <img src="images/hero-band.jpg" width="1674" height="686" alt="제일풍경채 첨단3지구 A6BL 단지 조감도" fetchpriority="high">
+      </picture>
+    </figure>
+
+    <ul class="hero-points">
+      <li>
+        <span class="hp-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 10h14"/><circle cx="9" cy="13.4" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="13.4" r="1" fill="currentColor" stroke="none"/><path d="M8 16.4 6 21M16 16.4 18 21"/></svg>
+        </span>
+        <p class="hp-text"><b>광주 2호선 지스트역(예정)</b><span>상무지구 약 10분대 교통망</span></p>
+      </li>
+      <li>
+        <span class="hp-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="12.5" width="17" height="7.5" rx="2"/><path d="M12 12.5V9"/><circle cx="12" cy="6.6" r="2.4"/><path d="M8.5 16.2h3.5"/></svg>
+        </span>
+        <p class="hp-text"><b>AI·반도체 산업 중심</b><span>도보권 유치원·초·중·고(예정)</span></p>
+      </li>
+    </ul>
+
+    <div class="hero-split">
+      <p class="hs-left">1차 계약금 <em>1,000만원</em></p>
+      <p class="hs-right">선착순 <em>동·호 지정중</em></p>
+    </div>
+
+    <p class="hero-tagline">첨단3지구 마지막 민간분양 브랜드 아파트!</p>
+    <p class="hero-pill">선착순 동·호수 지정 계약중</p>
+  </div>
 </section>
 
 <!-- ================= 핵심 요약 ================= -->
@@ -731,113 +748,83 @@
   </div>
 </section>
 
-<!-- ================= 방문예약 ================= -->
-<section class="section section-alt reserve" id="reserve">
+<!-- ================= 방문예약 (카드형) ================= -->
+<section class="reserve" id="reserve">
   <div class="wrap">
-    <header class="sec-head reveal">
-      <p class="eyebrow">RESERVATION</p>
-      <h2>선착순 방문예약</h2>
-      <p class="sec-lead"><b>당일 모델하우스 방문예약 가능</b> · 이름과 연락처만 남기시면 담당자가 빠르게 방문 일정을 안내해 드립니다. 상담은 매일 10:00 ~ 18:00.</p>
-    </header>
+    <div class="reserve-card">
+      <h2 class="rc-title">빠른 상담신청 및 방문예약</h2>
+      <span class="rc-rule" aria-hidden="true"></span>
 
-    <div class="reserve-grid">
-      <div class="visit-card reveal">
-        <h3>방문 안내</h3>
-        <p class="visit-note">방문예약을 접수하시면 담당자가 확인 후 <b>대표번호 1800-6589</b>로 연락드리고, <b>방문 장소와 관람 일정</b>을 안내해 드립니다.</p>
-        <dl class="visit-info">
-          <div>
-            <dt>방문 방식</dt>
-            <dd>100% 방문예약제 · 예약 후 방문</dd>
-          </div>
-          <div>
-            <dt>현장</dt>
-            <dd>광주연구개발특구 첨단3지구 A6블록</dd>
-          </div>
-          <div>
-            <dt>계약 안내</dt>
-            <dd>선착순 동·호지정계약 진행중</dd>
-          </div>
-          <div>
-            <dt>상담 시간</dt>
-            <dd>매일 10:00 ~ 18:00</dd>
-          </div>
-          <div>
-            <dt>분양문의</dt>
-            <dd><a class="tel-inline" href="tel:1800-6589">1800-6589</a></dd>
-          </div>
-        </dl>
-        <a class="btn btn-outline btn-sm" href="tel:1800-6589">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-          전화 상담 1800-6589
-        </a>
-        <ol class="reserve-steps">
-          <li><b>01</b>이름·연락처 입력</li>
-          <li><b>02</b>개인정보 동의 후 신청</li>
-          <li><b>03</b>담당자 확인 후 전화 연락</li>
-          <li><b>04</b>방문 상담 · 타입별 안내</li>
-        </ol>
-      </div>
-
-      <form class="reserve-form reveal" id="reserveForm" novalidate>
-        <div class="form-head">
-          <h3>방문예약 신청</h3>
-          <p>이름과 연락처만 남기시면 담당자가 빠르게 방문 일정을 안내해 드립니다.</p>
+      <form class="rc-form" id="reserveForm" novalidate>
+        <div class="rc-field">
+          <label for="nameInput">성함 <i aria-hidden="true">*</i></label>
+          <input type="text" id="nameInput" name="name" placeholder="이름을 입력해주세요" autocomplete="name" inputmode="text">
+          <p class="field-error" id="errName" hidden></p>
         </div>
 
-        <ul class="form-easy">
-          <li>30초면 신청 완료</li>
-          <li>당일 방문 가능</li>
-          <li>담당자 확인 후 바로 연락</li>
-        </ul>
+        <div class="rc-field">
+          <label for="phoneInput">연락처 <i aria-hidden="true">*</i></label>
+          <input type="tel" id="phoneInput" name="phone" placeholder="010 - 1234 - 5678" autocomplete="tel" inputmode="numeric">
+          <p class="field-error" id="errPhone" hidden></p>
+        </div>
 
-        <fieldset class="form-block">
-          <legend>예약자 정보</legend>
-          <div class="field">
-            <label for="nameInput">이름</label>
-            <input type="text" id="nameInput" name="name" placeholder="성함을 입력해 주세요" autocomplete="name" inputmode="text">
-            <p class="field-error" id="errName" hidden></p>
-          </div>
-          <div class="field">
-            <label for="phoneInput">연락처</label>
-            <input type="tel" id="phoneInput" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric">
-            <p class="field-error" id="errPhone" hidden></p>
-          </div>
-
-          <div class="consent">
-            <p class="consent-title">개인정보 수집·이용 동의 <span>(필수)</span></p>
-            <div class="consent-options">
-              <label class="radio">
-                <input type="radio" name="consent" id="consentYes" value="동의">
-                <span>동의</span>
-              </label>
-              <label class="radio">
-                <input type="radio" name="consent" id="consentNo" value="미동의">
-                <span>미동의</span>
-              </label>
-            </div>
-            <p class="field-error" id="errConsent" hidden></p>
-
-            <div class="consent-block" id="consentBlock" hidden>
-              <p>동의하지 않으실 경우 방문예약 신청이 어렵습니다. 전화(1800-6589)로 문의해 주시기 바랍니다.</p>
-            </div>
-
-            <button type="button" class="policy-toggle" id="policyToggle" aria-expanded="false" aria-controls="policyPanel">개인정보 수집·이용 안내 보기</button>
-            <div class="policy-panel" id="policyPanel" hidden>
-              <dl>
-                <div><dt>사업주체</dt><dd>퍼스트클래스</dd></div>
-                <div><dt>수집 항목</dt><dd>이름, 연락처 (방문 희망 일시는 상담 과정 확인)</dd></div>
-                <div><dt>수집 목적</dt><dd>방문예약 접수 및 상담 안내</dd></div>
-                <div><dt>보유 기간</dt><dd>방문예약 처리 완료 후 6개월</dd></div>
-                <div><dt>동의 거부 권리</dt><dd>동의를 거부하실 수 있으며, 이 경우 방문예약 신청이 제한됩니다.</dd></div>
-              </dl>
+        <div class="rc-row">
+          <div class="rc-field">
+            <label for="dateInput">방문 일시 <span>(선택)</span></label>
+            <div class="rc-select">
+              <select id="dateInput" name="visit_date">
+                <option value="">날짜 선택</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </div>
           </div>
-        </fieldset>
+          <div class="rc-field">
+            <label for="timeInput">방문 시간 <span>(선택)</span></label>
+            <div class="rc-select">
+              <select id="timeInput" name="visit_time">
+                <option value="">시간 선택</option>
+                <option value="10:00">10:00</option>
+                <option value="11:00">11:00</option>
+                <option value="12:00">12:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="15:00">15:00</option>
+                <option value="16:00">16:00</option>
+                <option value="17:00">17:00</option>
+                <option value="18:00">18:00</option>
+              </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+          </div>
+        </div>
 
-        <button type="submit" class="btn btn-green btn-submit" id="submitBtn">방문예약 신청하기</button>
-        <p class="form-foot">문의 <a href="tel:1800-6589">1800-6589</a></p>
+        <div class="rc-consent">
+          <label class="rc-check" for="consentCheck">
+            <input type="checkbox" id="consentCheck" name="consent" value="동의">
+            <span class="rc-box" aria-hidden="true"></span>
+            <span class="rc-label">개인정보 수집·이용에 동의합니다.</span>
+          </label>
+          <button type="button" class="rc-more" id="policyToggle" aria-expanded="false" aria-controls="policyPanel">(자세히 보기)</button>
+        </div>
+        <p class="field-error" id="errConsent" hidden></p>
+
+        <div class="policy-panel" id="policyPanel" hidden>
+          <dl>
+            <div><dt>사업주체</dt><dd>퍼스트클래스</dd></div>
+            <div><dt>수집 항목</dt><dd>성함, 연락처, 방문 희망 일시(선택)</dd></div>
+            <div><dt>수집 목적</dt><dd>관심고객 등록·방문예약 접수 및 분양 상담 안내</dd></div>
+            <div><dt>보유 기간</dt><dd>상담 및 방문예약 처리 완료 후 6개월</dd></div>
+            <div><dt>동의 거부 권리</dt><dd>동의를 거부하실 수 있으며, 이 경우 관심고객 등록·방문예약 신청이 제한됩니다.</dd></div>
+          </dl>
+        </div>
+
+        <button type="submit" class="rc-submit" id="submitBtn">관심고객등록</button>
       </form>
     </div>
+
+    <p class="reserve-note">
+      <b>100% 방문예약제</b> · 현장 광주연구개발특구 첨단3지구 A6블록 · 상담 매일 10:00 ~ 18:00 · 문의 <a href="tel:1800-6589">1800-6589</a>
+    </p>
   </div>
 </section>
 </main>
@@ -896,10 +883,13 @@
 <!-- ================= 모바일 하단 바 ================= -->
 <div class="mbar" aria-label="빠른 상담">
   <a class="mbar-call" href="tel:1800-6589">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-    <span>전화상담</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    <span>1800-6589</span>
   </a>
-  <a class="mbar-reserve" href="#reserve">내부관람 신청<span aria-hidden="true">→</span></a>
+  <a class="mbar-reserve" href="#reserve">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>
+    <span>관심고객등록</span>
+  </a>
 </div>
 
 <!-- ================= 라이트박스 ================= -->
@@ -936,6 +926,6 @@
   </div>
 </div>
 
-<script src="script.js?v=202612141100"></script>
+<script src="script.js?v=202612141145"></script>
 </body>
 </html>

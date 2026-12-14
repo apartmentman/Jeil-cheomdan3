@@ -12,7 +12,7 @@
   var NOTIFICATION_ENDPOINT = 'https://formsubmit.co/ajax/realnest@naver.com';
   var NOTIFICATION_EMAIL    = 'realnest@naver.com';
   var SALES_PHONE           = '1800-6589';
-  var AGENCY_SUBJECT        = '[첨단3지구 제일풍경채] 방문예약 신청';
+  var AGENCY_SUBJECT        = '[첨단3지구 제일풍경채] 관심고객 등록·방문예약 신청';
 
   /* ---------------- 헤더 ---------------- */
   var header = document.querySelector('.site-header');
@@ -113,12 +113,37 @@
   var form = document.getElementById('reserveForm');
   var nameInput = document.getElementById('nameInput');
   var phoneInput = document.getElementById('phoneInput');
-  var consentYes = document.getElementById('consentYes');
-  var consentNo = document.getElementById('consentNo');
-  var consentBlock = document.getElementById('consentBlock');
+  var dateInput = document.getElementById('dateInput');
+  var timeInput = document.getElementById('timeInput');
+  var consentCheck = document.getElementById('consentCheck');
   var submitBtn = document.getElementById('submitBtn');
   var policyToggle = document.getElementById('policyToggle');
   var policyPanel = document.getElementById('policyPanel');
+
+  /* ---------------- 방문 일시 선택지 (오늘부터 14일) ---------------- */
+  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function fillVisitDates() {
+    if (!dateInput) return;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    for (var i = 0; i < 14; i++) {
+      var d = new Date(today.getTime());
+      d.setDate(today.getDate() + i);
+      var opt = document.createElement('option');
+      opt.value = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+      opt.textContent = (i === 0 ? '오늘 · ' : '') +
+        (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WEEKDAY[d.getDay()] + ')';
+      dateInput.appendChild(opt);
+    }
+  }
+  fillVisitDates();
+
+  function visitDateLabel() {
+    if (!dateInput || !dateInput.value) return '';
+    var opt = dateInput.options[dateInput.selectedIndex];
+    return opt ? opt.textContent.trim() : dateInput.value;
+  }
 
   phoneInput.addEventListener('input', function () {
     var el = phoneInput;
@@ -144,20 +169,15 @@
   });
 
   function setConsentState() {
-    var no = consentNo.checked;
-    var yes = consentYes.checked;
-    consentBlock.hidden = !no;
-    submitBtn.disabled = no;
-    if (yes) hideError('errConsent');
+    if (consentCheck && consentCheck.checked) hideError('errConsent');
   }
-  consentYes.addEventListener('change', setConsentState);
-  consentNo.addEventListener('change', setConsentState);
+  if (consentCheck) consentCheck.addEventListener('change', setConsentState);
 
   policyToggle.addEventListener('click', function () {
     var open = policyPanel.hidden;
     policyPanel.hidden = !open;
     policyToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    policyToggle.textContent = open ? '개인정보 수집·이용 안내 접기' : '개인정보 수집·이용 안내 보기';
+    policyToggle.textContent = open ? '(접기)' : '(자세히 보기)';
   });
 
   /* ---------------- 오류 표시 ---------------- */
@@ -233,8 +253,10 @@
     var lines = [
       '이름: ' + p['이름'],
       '연락처: ' + p['연락처'],
+      '방문 일시: ' + p['방문일시'],
+      '방문 시간: ' + p['방문시간'],
       '',
-      '위와 같이 방문예약을 신청합니다. 희망 방문 일정은 전화로 안내받겠습니다.'
+      '위와 같이 관심고객 등록 및 방문예약을 신청합니다.'
     ];
     return 'mailto:' + NOTIFICATION_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
@@ -302,6 +324,9 @@
       ['이름', payload['이름']],
       ['연락처', payload['연락처']]
     ];
+    if (payload['방문일시'] && payload['방문일시'] !== '미지정') {
+      rows.push(['방문 일시', payload['방문일시'] + (payload['방문시간'] && payload['방문시간'] !== '미지정' ? ' ' + payload['방문시간'] : '')]);
+    }
     modalDetails.textContent = '';
     for (var i = 0; i < rows.length; i++) {
       var row = document.createElement('div');
@@ -338,7 +363,7 @@
 
     if (result.status === 'sent') {
       modalIcon.classList.remove('is-warn');
-      modalTitle.textContent = '방문예약 신청이 완료되었습니다';
+      modalTitle.textContent = '관심고객 등록이 완료되었습니다';
       modalSub.textContent = '담당자가 확인 후 바로 연락드려 방문 일정을 안내해 드리겠습니다.';
       modalNote.hidden = true;
       modalNote.textContent = '';
@@ -350,8 +375,8 @@
       modalConfirm.className = 'btn btn-ghost';
     } else {
       modalIcon.classList.add('is-warn');
-      modalTitle.textContent = '방문예약 신청을 자동으로 접수하지 못했습니다';
-      modalSub.textContent = '아래 번호로 연락 주시면 바로 예약해 드립니다.';
+      modalTitle.textContent = '관심고객 등록을 자동으로 접수하지 못했습니다';
+      modalSub.textContent = '아래 번호로 연락 주시면 바로 등록해 드립니다.';
       modalNote.hidden = false;
       modalNote.textContent = fallbackNote(result);
       modalInfo.hidden = true;
@@ -372,7 +397,6 @@
 
     var name = nameInput.value.trim();
     var digits = phoneInput.value.replace(/[^0-9]/g, '');
-    var consent = document.querySelector('input[name="consent"]:checked');
     var ok = true;
     var firstBad = null;
 
@@ -390,14 +414,10 @@
       firstBad = firstBad || phoneInput;
     }
 
-    if (!consent) {
-      showError('errConsent', '개인정보 수집·이용 동의 여부를 선택해 주세요.');
+    if (!consentCheck.checked) {
+      showError('errConsent', '개인정보 수집·이용에 동의해 주세요.');
       ok = false;
-      firstBad = firstBad || consentYes;
-    } else if (consent.value !== '동의') {
-      showError('errConsent', '동의하지 않으시면 방문예약 신청이 어렵습니다.');
-      ok = false;
-      firstBad = firstBad || consentNo;
+      firstBad = firstBad || consentCheck;
     }
 
     if (!ok) {
@@ -405,9 +425,14 @@
       return;
     }
 
+    var visitDate = visitDateLabel();
+    var visitTime = timeInput.value || '';
+
     var payload = {
       '이름': name,
       '연락처': formatPhone(digits),
+      '방문일시': visitDate || '미지정',
+      '방문시간': visitTime || '미지정',
       '개인정보동의': '동의',
       '_subject': AGENCY_SUBJECT,
       '_template': 'table',
@@ -417,11 +442,11 @@
     submitting = true;
     var originalLabel = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = '신청 중…';
+    submitBtn.textContent = '등록 중…';
 
     sendNotification(payload).then(function (result) {
       submitting = false;
-      submitBtn.disabled = consentNo.checked;
+      submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
       setModalState(result, payload);
       openModal();
