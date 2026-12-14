@@ -240,18 +240,23 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 .plan figcaption b{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
 
 /* ---------- 8. 오시는 길 ---------- */
-.addr{
-  margin-top:clamp(16px,2.4vw,24px);
-  text-align:center;font-size:clamp(13.5px,1.6vw,15.5px);
-  color:#3f5270;font-weight:600;letter-spacing:-.01em;
+.way-card{
+  max-width:560px;margin:0 auto;
+  padding:clamp(22px,3.4vw,32px) clamp(18px,3vw,28px);
+  background:#fff;border:1px solid var(--line);border-radius:16px;text-align:center;
+  box-shadow:0 18px 40px -34px rgba(15,35,75,.55);
 }
-.addr b{
-  display:inline-block;margin-right:8px;padding:3px 9px;border-radius:6px;
-  background:#e8f1fb;color:#1c4c8a;font-size:11px;font-weight:800;letter-spacing:0;
-  vertical-align:middle;
+.way-main{font-size:clamp(15px,1.8vw,17px);font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.55}
+.way-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:16px;padding:12px 24px;border-radius:999px;
+  background:var(--navy);color:#fff;font-size:14px;font-weight:800;
+  letter-spacing:-.01em;text-decoration:none;
+  box-shadow:0 16px 30px -20px rgba(15,35,75,.85);
+  transition:background .18s ease,transform .18s ease;
 }
-.addr span{color:var(--muted);font-weight:500}
-.addr-sub{margin-top:7px;text-align:center;font-size:12.5px;color:var(--muted)}
+.way-btn:hover{background:#1d3557;transform:translateY(-1px)}
+.addr-sub{margin-top:9px;text-align:center;font-size:12.5px;color:var(--muted)}
 .addr-sub a{color:var(--green);font-weight:800}
 
 /* ---------- 9. 상담 폼 ---------- */
@@ -337,18 +342,17 @@ input[aria-invalid="true"]{border-color:#e29ba2;background:#fffafb}
 
 /* ---------- 10. 푸터 ---------- */
 .ft{
-  padding:clamp(28px,4vw,40px) 0 clamp(34px,5vw,46px);
+  padding:22px 0 clamp(24px,3.6vw,30px);
   border-top:1px solid var(--line);
   background:#fff;text-align:center;
-  font-size:12px;line-height:1.85;color:#7a889c;
+  font-size:11px;line-height:1.65;color:#98a4b4;
 }
-.ft-brand{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-.ft-brand span{font-weight:600;color:#7a889c}
-.ft-line{margin-top:4px}
-.ft-line b{color:#4a5b73;font-weight:700}
-.ft-line a{color:var(--green);font-weight:700}
-.ft-legal{max-width:740px;margin:12px auto 0;font-size:11px;color:#93a0b1;line-height:1.75}
-.ft-copy{margin-top:12px;font-size:11px;color:#a3afbf}
+.ft-brand{font-size:11.5px;font-weight:700;color:#5c6d84;letter-spacing:-.01em}
+.ft-brand span{font-weight:500;color:#98a4b4}
+.ft-line{margin-top:3px}
+.ft-line b{color:#8b98a9;font-weight:600}
+.ft-line a{color:#7a889c;font-weight:600;text-decoration:none}
+.ft-copy{margin-top:3px;font-size:10px;color:#a9b4c2}
 
 /* ---------- 11. 퀵바 / 모바일 바 ---------- */
 .quick{
@@ -429,11 +433,16 @@ body.lb-open{overflow:hidden}
 }
 .modal-x svg{width:16px;height:16px}
 .modal-card h3{font-size:17px;font-weight:800;letter-spacing:-.03em;padding-right:34px}
-.modal-dl{margin-top:14px;font-size:12.5px;line-height:1.65}
-.modal-dl div{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line-2)}
-.modal-dl div:first-child{border-top:0}
-.modal-dl dt{flex:none;width:84px;color:#6b7a90;font-weight:700}
-.modal-dl dd{margin:0;color:#3f5270}
+.policy{margin-top:16px;font-size:12.5px;line-height:1.7;color:#3f5270}
+.policy-sec + .policy-sec{margin-top:13px;padding-top:13px;border-top:1px solid var(--line-2)}
+.policy-sec h4{margin:0;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.policy-sec p{margin:6px 0 0}
+.policy-sec ul{margin:6px 0 0;padding:0;list-style:none}
+.policy-sec li{position:relative;padding-left:9px;color:#5c6d84}
+.policy-sec li + li{margin-top:3px}
+.policy-sec li::before{content:"-";position:absolute;left:0;color:#9aa8ba}
+.policy-foot{margin-top:16px;font-size:11px;color:#9aa8ba;text-align:left}
+.policy + .btn-ghost{margin-top:10px}
 .modal-icon{
   width:46px;height:46px;margin:0 auto 12px;
   display:flex;align-items:center;justify-content:center;
