@@ -29,43 +29,6 @@
     });
   }
 
-  /* ---------------- 라이트박스 ---------------- */
-  var lightbox = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbCap = document.getElementById('lbCap');
-  var lbCloseBtn = document.getElementById('lbClose');
-  var lbTrigger = null;
-
-  function openLightbox(btn) {
-    var src = btn.getAttribute('data-lightbox');
-    if (!src) return;
-    var inner = btn.querySelector('img');
-    lbImg.src = src;
-    lbImg.alt = inner ? inner.alt : '';
-    lbCap.textContent = btn.getAttribute('data-caption') || (inner ? inner.alt : '');
-    lbTrigger = btn;
-    lightbox.hidden = false;
-    document.body.classList.add('lb-open');
-    lbCloseBtn.focus();
-  }
-  function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
-    lightbox.hidden = true;
-    lbImg.removeAttribute('src');
-    document.body.classList.remove('lb-open');
-    if (lbTrigger && lbTrigger.focus) lbTrigger.focus();
-    lbTrigger = null;
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lightbox]'), function (btn) {
-    btn.addEventListener('click', function () { openLightbox(btn); });
-  });
-  if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
-  if (lightbox) {
-    lightbox.addEventListener('click', function (e) {
-      if (e.target === lightbox) closeLightbox();
-    });
-  }
-
   /* ---------------- 연락처 자동 포맷 ---------------- */
   function formatPhone(raw) {
     var d = String(raw).replace(/[^0-9]/g, '').slice(0, 11);
@@ -240,7 +203,6 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       if (openModalEl) closeModal(openModalEl);
-      else closeLightbox();
       return;
     }
     if (!openModalEl || e.key !== 'Tab') return;
