@@ -2,54 +2,37 @@
   'use strict';
 
   /* =====================================================================
-     [설정] 방문예약 알림 연동
-     ---------------------------------------------------------------------
-     신청 버튼을 누르면 별도 절차 없이 realnest@naver.com 으로 예약 내용이
-     자동 전송되고, 방문자에게는 완료 안내 창이 표시됩니다.
-     (처음 한 번은 realnest@naver.com 으로 활성화 메일이 오고,
-      메일의 'Activate Form' 링크를 눌러야 이후 알림이 전달됩니다.)
+     [설정] 상담신청·방문예약 알림 연동
+     신청 버튼을 누르면 별도 절차 없이 realnest@naver.com 으로 신청 내용이
+     자동 전송되고, 신청자에게는 완료 안내 창이 표시됩니다.
      ===================================================================== */
   var NOTIFICATION_ENDPOINT = 'https://formsubmit.co/ajax/realnest@naver.com';
   var NOTIFICATION_EMAIL    = 'realnest@naver.com';
   var SALES_PHONE           = '1800-6589';
-  var AGENCY_SUBJECT        = '[첨단3지구 제일풍경채] 관심고객 등록·방문예약 신청';
+  var AGENCY_SUBJECT        = '[첨단3지구 제일풍경채] 상담신청·방문예약';
 
   /* ---------------- 헤더 ---------------- */
-  var header = document.querySelector('.site-header');
+  var header = document.getElementById('hd');
   function onScroll() {
+    if (!header) return;
     if (window.scrollY > 8) header.classList.add('is-scrolled');
     else header.classList.remove('is-scrolled');
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ---------------- 모바일 메뉴 ---------------- */
-  var menuBtn = document.getElementById('menuBtn');
-  var nav = document.getElementById('nav');
-
-  function closeNav() {
-    document.body.classList.remove('nav-open');
-    menuBtn.setAttribute('aria-expanded', 'false');
-    menuBtn.setAttribute('aria-label', '메뉴 열기');
+  /* ---------------- 맨 위로 ---------------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
-  menuBtn.addEventListener('click', function () {
-    var open = !document.body.classList.contains('nav-open');
-    document.body.classList.toggle('nav-open', open);
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-  });
-  Array.prototype.forEach.call(nav.querySelectorAll('a'), function (a) {
-    a.addEventListener('click', closeNav);
-  });
-  window.addEventListener('resize', function () {
-    if (window.innerWidth > 1024) closeNav();
-  });
 
   /* ---------------- 라이트박스 ---------------- */
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
   var lbCap = document.getElementById('lbCap');
-  var lbOpen = document.getElementById('lbOpen');
   var lbCloseBtn = document.getElementById('lbClose');
   var lbTrigger = null;
 
@@ -60,20 +43,15 @@
     lbImg.src = src;
     lbImg.alt = inner ? inner.alt : '';
     lbCap.textContent = btn.getAttribute('data-caption') || (inner ? inner.alt : '');
-    lbOpen.href = btn.getAttribute('data-full') || src;
-    // 원본이 작아 화면에서 확대가 안 되는 이미지는 라이트박스에서 키워 보여준다
-    lbImg.classList.remove('lb-up');
-    if (lbImg.naturalWidth && lbImg.naturalWidth < window.innerWidth * 0.6) lbImg.classList.add('lb-up');
     lbTrigger = btn;
     lightbox.hidden = false;
     document.body.classList.add('lb-open');
     lbCloseBtn.focus();
   }
   function closeLightbox() {
-    if (lightbox.hidden) return;
+    if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
     lbImg.removeAttribute('src');
-    lbImg.classList.remove('lb-up');
     document.body.classList.remove('lb-open');
     if (lbTrigger && lbTrigger.focus) lbTrigger.focus();
     lbTrigger = null;
@@ -81,16 +59,10 @@
   Array.prototype.forEach.call(document.querySelectorAll('[data-lightbox]'), function (btn) {
     btn.addEventListener('click', function () { openLightbox(btn); });
   });
-  lbCloseBtn.addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function (e) {
-    if (e.target === lightbox) closeLightbox();
-  });
-
-  /* ---------------- 맨 위로 ---------------- */
-  var toTop = document.getElementById('toTop');
-  if (toTop) {
-    toTop.addEventListener('click', function () {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (lbCloseBtn) lbCloseBtn.addEventListener('click', closeLightbox);
+  if (lightbox) {
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) closeLightbox();
     });
   }
 
@@ -119,70 +91,81 @@
   var phoneInput = document.getElementById('phoneInput');
   var dateInput = document.getElementById('dateInput');
   var timeInput = document.getElementById('timeInput');
+  var memoInput = document.getElementById('memoInput');
   var consentCheck = document.getElementById('consentCheck');
   var submitBtn = document.getElementById('submitBtn');
-  var policyToggle = document.getElementById('policyToggle');
-  var policyPanel = document.getElementById('policyPanel');
 
-  /* ---------------- 방문 일시 선택지 (오늘부터 14일) ---------------- */
+  if (!form) return;
+
+  /* ---------------- 방문 희망일 (오늘 이후 선택) ---------------- */
   var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
-  function fillVisitDates() {
-    if (!dateInput) return;
+  function ymd(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  if (dateInput) {
     var today = new Date();
     today.setHours(0, 0, 0, 0);
-    for (var i = 0; i < 14; i++) {
-      var d = new Date(today.getTime());
-      d.setDate(today.getDate() + i);
-      var opt = document.createElement('option');
-      opt.value = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-      opt.textContent = (i === 0 ? '오늘 · ' : '') +
-        (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WEEKDAY[d.getDay()] + ')';
-      dateInput.appendChild(opt);
-    }
+    dateInput.min = ymd(today);
+    var limit = new Date(today.getTime());
+    limit.setDate(limit.getDate() + 90);
+    dateInput.max = ymd(limit);
   }
-  fillVisitDates();
-
   function visitDateLabel() {
     if (!dateInput || !dateInput.value) return '';
-    var opt = dateInput.options[dateInput.selectedIndex];
-    return opt ? opt.textContent.trim() : dateInput.value;
+    var parts = dateInput.value.split('-');
+    if (parts.length !== 3) return dateInput.value;
+    var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+    if (isNaN(d.getTime())) return dateInput.value;
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' +
+      WEEKDAY[d.getDay()] + ')';
   }
 
-  phoneInput.addEventListener('input', function () {
-    var el = phoneInput;
-    var caret = el.selectionStart || 0;
-    var digitsBefore = el.value.slice(0, caret).replace(/[^0-9]/g, '').length;
-    var formatted = formatPhone(el.value);
-    el.value = formatted;
-
-    var pos = 0;
-    var seen = 0;
-    while (pos < formatted.length && seen < digitsBefore) {
-      if (/[0-9]/.test(formatted.charAt(pos))) seen += 1;
-      pos += 1;
-    }
-    try { el.setSelectionRange(pos, pos); } catch (err) { /* noop */ }
-  });
-
-  nameInput.addEventListener('input', function () {
-    if (nameInput.value.trim().length >= 2) hideError('errName');
-  });
-  phoneInput.addEventListener('blur', function () {
-    if (phoneInput.value.replace(/[^0-9]/g, '').length >= 9) hideError('errPhone');
-  });
-
-  function setConsentState() {
-    if (consentCheck && consentCheck.checked) hideError('errConsent');
+  /* ---------------- 방문 희망시간 (버튼 탭) ---------------- */
+  var timeBtns = Array.prototype.slice.call(document.querySelectorAll('.tbtn'));
+  function setTime(value) {
+    timeBtns.forEach(function (b) {
+      var on = b.getAttribute('data-time') === value;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (timeInput) timeInput.value = value;
   }
-  if (consentCheck) consentCheck.addEventListener('change', setConsentState);
-
-  policyToggle.addEventListener('click', function () {
-    var open = policyPanel.hidden;
-    policyPanel.hidden = !open;
-    policyToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    policyToggle.textContent = open ? '(접기)' : '(자세히 보기)';
+  timeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-time');
+      setTime(btn.getAttribute('aria-pressed') === 'true' ? '' : v);
+    });
   });
+
+  /* ---------------- 연락처 입력 ---------------- */
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function () {
+      var el = phoneInput;
+      var caret = el.selectionStart || 0;
+      var digitsBefore = el.value.slice(0, caret).replace(/[^0-9]/g, '').length;
+      var formatted = formatPhone(el.value);
+      el.value = formatted;
+      var pos = 0, seen = 0;
+      while (pos < formatted.length && seen < digitsBefore) {
+        if (/[0-9]/.test(formatted.charAt(pos))) seen += 1;
+        pos += 1;
+      }
+      try { el.setSelectionRange(pos, pos); } catch (err) { /* noop */ }
+    });
+    phoneInput.addEventListener('blur', function () {
+      if (phoneInput.value.replace(/[^0-9]/g, '').length >= 9) hideError('errPhone');
+    });
+  }
+  if (nameInput) {
+    nameInput.addEventListener('input', function () {
+      if (nameInput.value.trim().length >= 2) hideError('errName');
+    });
+  }
+  if (consentCheck) {
+    consentCheck.addEventListener('change', function () {
+      if (consentCheck.checked) hideError('errConsent');
+    });
+  }
 
   /* ---------------- 오류 표시 ---------------- */
   function showError(id, msg) {
@@ -205,6 +188,73 @@
     phoneInput.removeAttribute('aria-invalid');
   }
 
+  /* ---------------- 모달 공통 ---------------- */
+  var openModalEl = null;
+  var lastFocused = null;
+
+  function openModal(el) {
+    lastFocused = document.activeElement;
+    el.hidden = false;
+    openModalEl = el;
+    document.body.classList.add('modal-open');
+    var first = el.querySelector('button, a[href]');
+    if (first) first.focus();
+  }
+  function closeModal(el) {
+    if (!el || el.hidden) return;
+    el.hidden = true;
+    openModalEl = null;
+    document.body.classList.remove('modal-open');
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  var policyModal = document.getElementById('policyModal');
+  var policyOpen = document.getElementById('policyOpen');
+  var policyClose = document.getElementById('policyClose');
+  var policyOk = document.getElementById('policyOk');
+  if (policyOpen) policyOpen.addEventListener('click', function () { openModal(policyModal); });
+  [policyClose, policyOk].forEach(function (b) {
+    if (b) b.addEventListener('click', function () { closeModal(policyModal); });
+  });
+
+  var modal = document.getElementById('confirmModal');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalSub = document.getElementById('modalSub');
+  var modalIcon = document.getElementById('modalIcon');
+  var modalInfo = document.getElementById('modalInfo');
+  var modalConfirm = document.getElementById('modalConfirm');
+  var modalCall = document.getElementById('modalCall');
+  var modalDetails = document.getElementById('modalDetails');
+  var modalNote = document.getElementById('modalNote');
+  var modalCloseBtn = document.getElementById('modalClose');
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', function () { closeModal(modal); });
+  if (modalConfirm) modalConfirm.addEventListener('click', function () { closeModal(modal); });
+  [policyModal, modal].forEach(function (m) {
+    if (!m) return;
+    m.addEventListener('click', function (e) {
+      if (e.target === m) closeModal(m);
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (openModalEl) closeModal(openModalEl);
+      else closeLightbox();
+      return;
+    }
+    if (!openModalEl || e.key !== 'Tab') return;
+    var focusables = Array.prototype.filter.call(
+      openModalEl.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])'),
+      function (el) { return !el.hidden && el.offsetParent !== null; }
+    );
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   /* ---------------- 알림 전송 ---------------- */
   var SEND_TIMEOUT = 15000;
 
@@ -217,7 +267,6 @@
       return res.text().then(function (raw) {
         var data = null;
         try { data = raw ? JSON.parse(raw) : null; } catch (err) { data = null; }
-
         if (res.ok && data && (data.success === true || data.success === 'true')) {
           return { status: 'sent' };
         }
@@ -257,137 +306,75 @@
     var lines = [
       '이름: ' + p['이름'],
       '연락처: ' + p['연락처'],
-      '방문 일시: ' + p['방문일시'],
-      '방문 시간: ' + p['방문시간'],
+      '방문 희망일: ' + p['방문희망일'],
+      '방문 희망시간: ' + p['방문희망시간'],
+      '상담 요청내용: ' + p['상담내용'],
       '',
-      '위와 같이 관심고객 등록 및 방문예약을 신청합니다.'
+      '위와 같이 상담신청 및 방문예약을 신청합니다.'
     ];
     return 'mailto:' + NOTIFICATION_EMAIL +
       '?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(lines.join('\n'));
   }
 
-  /* ---------------- 확인 모달 ---------------- */
-  var modal = document.getElementById('confirmModal');
-  var modalTitle = document.getElementById('modalTitle');
-  var modalSub = document.getElementById('modalSub');
-  var modalIcon = document.getElementById('modalIcon');
-  var modalInfo = document.getElementById('modalInfo');
-  var modalConfirm = document.getElementById('modalConfirm');
-  var modalCall = document.getElementById('modalCall');
-  var modalDetails = document.getElementById('modalDetails');
-  var modalNote = document.getElementById('modalNote');
-  var modalMail = document.getElementById('modalMail');
-  var modalCloseBtn = document.getElementById('modalClose');
-  var lastFocused = null;
-
-  function openModal() {
-    lastFocused = document.activeElement;
-    modal.hidden = false;
-    document.body.classList.add('modal-open');
-    modalCloseBtn.focus();
-  }
-  function closeModal() {
-    if (modal.hidden) return;
-    modal.hidden = true;
-    document.body.classList.remove('modal-open');
-    if (lastFocused && lastFocused.focus) lastFocused.focus();
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function (el) {
-    el.addEventListener('click', closeModal);
-  });
-  modalCloseBtn.addEventListener('click', closeModal);
-  modalConfirm.addEventListener('click', closeModal);
-  modal.addEventListener('click', function (e) {
-    if (e.target === modal) closeModal();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      if (!modal.hidden) closeModal();
-      if (!lightbox.hidden) closeLightbox();
-      closeNav();
-      return;
-    }
-    if (modal.hidden) return;
-    if (e.key === 'Tab') {
-      var focusables = Array.prototype.filter.call(
-        modal.querySelectorAll('a[href],button:not([disabled])'),
-        function (el) { return !el.hidden; }
-      );
-      if (!focusables.length) return;
-      var first = focusables[0];
-      var last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  });
-
   function renderModalDetails(payload) {
     var rows = [
       ['이름', payload['이름']],
       ['연락처', payload['연락처']]
     ];
-    if (payload['방문일시'] && payload['방문일시'] !== '미지정') {
-      rows.push(['방문 일시', payload['방문일시'] + (payload['방문시간'] && payload['방문시간'] !== '미지정' ? ' ' + payload['방문시간'] : '')]);
+    var when = '';
+    if (payload['방문희망일'] && payload['방문희망일'] !== '미지정') when = payload['방문희망일'];
+    if (payload['방문희망시간'] && payload['방문희망시간'] !== '미지정') {
+      when += (when ? ' ' : '') + payload['방문희망시간'];
     }
+    if (when) rows.push(['방문 희망', when]);
     modalDetails.textContent = '';
-    for (var i = 0; i < rows.length; i++) {
-      var row = document.createElement('div');
+    rows.forEach(function (row) {
+      var div = document.createElement('div');
       var dt = document.createElement('dt');
       var dd = document.createElement('dd');
-      dt.textContent = rows[i][0];
-      dd.textContent = rows[i][1];
-      row.appendChild(dt);
-      row.appendChild(dd);
-      modalDetails.appendChild(row);
-    }
+      dt.textContent = row[0];
+      dd.textContent = row[1];
+      div.appendChild(dt);
+      div.appendChild(dd);
+      modalDetails.appendChild(div);
+    });
   }
 
   function fallbackNote(result) {
-    if (result.status === 'disabled') {
-      return '자동 알림이 설정되어 있지 않아 예약 내용이 전달되지 않았습니다. ' + SALES_PHONE +
-        '로 전화하시거나 아래 [메일로 예약 내용 보내기]를 눌러 주세요.';
-    }
     if (result.reason === 'file') {
-      return '이 페이지를 파일로 바로 열어 미리보기 중이라(file://) 브라우저 보안 정책이 자동 전송을 차단했습니다. 웹 주소로 열면 자동으로 전송됩니다. 지금 예약하시려면 ' +
-        SALES_PHONE + '로 전화하시거나 아래 [메일로 예약 내용 보내기]를 눌러 주세요.';
+      return '파일로 바로 열어 미리보기 중이라 자동 접수가 차단되었습니다. 웹 주소로 열면 자동 접수됩니다. 지금 신청하시려면 ' +
+        SALES_PHONE + '로 전화해 주세요.';
     }
     if (result.reason === 'activation') {
-      return '메일 알림 연동이 아직 활성화되지 않아 예약 내용이 자동으로 전달되지 않았습니다. ' +
-        SALES_PHONE + '로 전화하시거나 아래 [메일로 예약 내용 보내기]를 눌러 주세요.';
+      return '메일 알림 연동이 아직 활성화되지 않아 자동 접수가 되지 않았습니다. ' +
+        SALES_PHONE + '로 전화해 주세요.';
     }
-    return '네트워크 연결이 끊겼거나 전송이 차단되어 예약 내용이 자동으로 전달되지 않았습니다. ' +
-      SALES_PHONE + '로 전화하시거나 아래 [메일로 예약 내용 보내기]를 눌러 주세요.';
+    return '네트워크 연결이 끊겼거나 전송이 차단되어 자동 접수가 되지 않았습니다. ' +
+      SALES_PHONE + '로 전화해 주세요.';
   }
 
   function setModalState(result, payload) {
     renderModalDetails(payload);
-    modalMail.href = mailtoLink(payload);
-
     if (result.status === 'sent') {
       modalIcon.classList.remove('is-warn');
-      modalTitle.textContent = '관심고객 등록이 완료되었습니다';
-      modalSub.textContent = '담당자가 확인 후 바로 연락드려 방문 일정을 안내해 드리겠습니다.';
+      modalTitle.textContent = '상담 신청이 접수되었습니다';
+      modalSub.textContent = '담당자가 확인 후 바로 연락드리겠습니다.';
       modalNote.hidden = true;
       modalNote.textContent = '';
-      modalInfo.textContent = '문의 ' + SALES_PHONE;
       modalInfo.hidden = false;
+      modalInfo.textContent = '문의 ' + SALES_PHONE;
       modalCall.hidden = true;
-      modalMail.hidden = true;
       modalConfirm.textContent = '확인';
-      modalConfirm.className = 'btn btn-ghost';
     } else {
       modalIcon.classList.add('is-warn');
-      modalTitle.textContent = '관심고객 등록을 자동으로 접수하지 못했습니다';
+      modalTitle.textContent = '자동 접수가 완료되지 않았습니다';
       modalSub.textContent = '아래 번호로 연락 주시면 바로 등록해 드립니다.';
       modalNote.hidden = false;
       modalNote.textContent = fallbackNote(result);
       modalInfo.hidden = true;
       modalCall.hidden = false;
-      modalMail.hidden = false;
       modalConfirm.textContent = '닫기';
-      modalConfirm.className = 'btn btn-ghost';
     }
   }
 
@@ -405,38 +392,33 @@
     var firstBad = null;
 
     if (name.length < 2) {
-      showError('errName', '이름을 2자 이상 입력해 주세요.');
+      showError('errName', '성함을 2자 이상 입력해 주세요.');
       nameInput.setAttribute('aria-invalid', 'true');
       ok = false;
       firstBad = firstBad || nameInput;
     }
-
     if (digits.length < 9 || digits.length > 11) {
       showError('errPhone', '연락처를 정확히 입력해 주세요. (숫자 10~11자리)');
       phoneInput.setAttribute('aria-invalid', 'true');
       ok = false;
       firstBad = firstBad || phoneInput;
     }
-
     if (!consentCheck.checked) {
-      showError('errConsent', '개인정보 수집·이용에 동의해 주세요.');
+      showError('errConsent', '개인정보 수집 및 이용에 동의해 주세요.');
       ok = false;
       firstBad = firstBad || consentCheck;
     }
-
     if (!ok) {
       if (firstBad && firstBad.focus) firstBad.focus();
       return;
     }
 
-    var visitDate = visitDateLabel();
-    var visitTime = timeInput.value || '';
-
     var payload = {
       '이름': name,
       '연락처': formatPhone(digits),
-      '방문일시': visitDate || '미지정',
-      '방문시간': visitTime || '미지정',
+      '방문희망일': visitDateLabel() || '미지정',
+      '방문희망시간': (timeInput && timeInput.value) || '미지정',
+      '상담내용': (memoInput && memoInput.value.trim()) || '미지정',
       '개인정보동의': '동의',
       '_subject': AGENCY_SUBJECT,
       '_template': 'table',
@@ -453,11 +435,18 @@
       submitBtn.disabled = false;
       submitBtn.textContent = originalLabel;
       setModalState(result, payload);
-      openModal();
+      openModal(modal);
     });
   });
 
   /* ---------------- 등장 애니메이션 ---------------- */
+  function markOrganic() {
+    Array.prototype.forEach.call(document.querySelectorAll('.sec-h, .shot, .icard, .plan, .promo-card, .form-card'), function (el) {
+      el.classList.add('reveal');
+    });
+  }
+  markOrganic();
+
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -467,7 +456,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
     revealEls.forEach(function (el) { io.observe(el); });
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
