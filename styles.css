@@ -163,7 +163,7 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45d
   position:absolute;inset:0;z-index:1;
   background:
     linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 16%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.62) 44%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 70%),
-    linear-gradient(100deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.78) 30%,rgba(255,255,255,.34) 52%,rgba(255,255,255,0) 70%);
+    linear-gradient(100deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.52) 56%,rgba(255,255,255,0) 76%);
 }
 .hero-inner{
   position:relative;z-index:2;
@@ -202,12 +202,12 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45d
   padding-bottom:.04em;
 }
 .hero-sub{
-  margin-top:22px;font-size:clamp(15px,1.55vw,19px);font-weight:600;
-  color:#1f3557;letter-spacing:-.01em;
+  margin-top:22px;font-size:clamp(15px,1.55vw,19px);font-weight:700;
+  color:var(--ink);letter-spacing:-.01em;
 }
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-cta .btn{padding:17px 30px;font-size:16px}
-.hero-note{margin-top:18px;font-size:13px;color:#42556f;letter-spacing:.01em;font-weight:500}
+.hero-note{margin-top:18px;font-size:13px;color:#33415c;letter-spacing:.01em;font-weight:600}
 .scroll-cue{
   position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
   display:flex;flex-direction:column;align-items:center;gap:8px;
