@@ -351,6 +351,7 @@ input[aria-invalid="true"]{border-color:#e29ba2;background:#fffafb}
 .ft-brand span{font-weight:500;color:#98a4b4}
 .ft-line{margin-top:3px}
 .ft-line b{color:#8b98a9;font-weight:600}
+.ft-line .ft-op{color:#b8c0cc;font-weight:400;font-size:10.5px}
 .ft-line a{color:#7a889c;font-weight:600;text-decoration:none}
 .ft-copy{margin-top:3px;font-size:10px;color:#a9b4c2}
 
