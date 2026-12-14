@@ -60,20 +60,144 @@
 
   if (!form) return;
 
-  /* ---------------- 방문 희망일 (오늘 이후 선택) ---------------- */
-  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
-  function pad2(n) { return n < 10 ? '0' + n : String(n); }
-  function ymd(d) {
-    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  /* ---------------- 방문 희망일 (선택 창 + 원클릭 선택) ---------------- */
+  var dateModal = document.getElementById('dateModal');
+  var dateModalClose = document.getElementById('dateModalClose');
+  var dateTrigger = document.getElementById('dateTrigger');
+  var dateTriggerText = document.getElementById('dateTriggerText');
+  var dateClearBtn = document.getElementById('dateClearBtn');
+  var calDaysGrid = document.getElementById('calDaysGrid');
+  var calTitle = document.getElementById('dateModalTitle');
+  var calPrevBtn = document.getElementById('calPrevBtn');
+  var calNextBtn = document.getElementById('calNextBtn');
+
+  var todayDate = new Date();
+  todayDate.setHours(0, 0, 0, 0);
+  var maxDate = new Date(todayDate.getTime());
+  maxDate.setDate(maxDate.getDate() + 90);
+
+  var viewYear = todayDate.getFullYear();
+  var viewMonth = todayDate.getMonth(); // 0-based
+
+  function setDate(value) {
+    if (dateInput) dateInput.value = value || '';
+    if (dateTrigger && dateTriggerText) {
+      if (value) {
+        var parts = value.split('-');
+        var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        var label = isNaN(d.getTime()) ? value :
+          (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WEEKDAY[d.getDay()] + ')';
+        dateTriggerText.textContent = label;
+        dateTrigger.classList.add('has-val');
+      } else {
+        dateTriggerText.textContent = '날짜를 선택하세요';
+        dateTrigger.classList.remove('has-val');
+      }
+    }
   }
-  if (dateInput) {
-    var today = new Date();
-    today.setHours(0, 0, 0, 0);
-    dateInput.min = ymd(today);
-    var limit = new Date(today.getTime());
-    limit.setDate(limit.getDate() + 90);
-    dateInput.max = ymd(limit);
+
+  function renderCalendar() {
+    if (!calDaysGrid || !calTitle) return;
+    calTitle.textContent = viewYear + '년 ' + (viewMonth + 1) + '월';
+
+    var firstDay = new Date(viewYear, viewMonth, 1).getDay();
+    var lastDate = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+    // prev/next disabled 체크
+    var minMonth = new Date(todayDate.getFullYear(), todayDate.getMonth(), 1);
+    var currentMonth = new Date(viewYear, viewMonth, 1);
+    var limitMonth = new Date(maxDate.getFullYear(), maxDate.getMonth(), 1);
+
+    if (calPrevBtn) calPrevBtn.disabled = currentMonth <= minMonth;
+    if (calNextBtn) calNextBtn.disabled = currentMonth >= limitMonth;
+
+    calDaysGrid.innerHTML = '';
+
+    // 빈 칸
+    for (var e = 0; e < firstDay; e++) {
+      var emptyCell = document.createElement('span');
+      emptyCell.className = 'cday is-empty';
+      emptyCell.setAttribute('aria-hidden', 'true');
+      calDaysGrid.appendChild(emptyCell);
+    }
+
+    var selectedVal = dateInput ? dateInput.value : '';
+
+    // 날짜 칸
+    for (var day = 1; day <= lastDate; day++) {
+      var curDate = new Date(viewYear, viewMonth, day);
+      var curYmd = ymd(curDate);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cday';
+      btn.textContent = String(day);
+      btn.setAttribute('data-ymd', curYmd);
+
+      var dayOfWeek = curDate.getDay();
+      if (dayOfWeek === 0) btn.classList.add('is-sun');
+      else if (dayOfWeek === 6) btn.classList.add('is-sat');
+
+      if (curYmd === ymd(todayDate)) btn.classList.add('is-today');
+      if (curYmd === selectedVal) {
+        btn.classList.add('is-selected');
+        btn.setAttribute('aria-pressed', 'true');
+      }
+
+      if (curDate < todayDate || curDate > maxDate) {
+        btn.disabled = true;
+      } else {
+        btn.addEventListener('click', function () {
+          var picked = this.getAttribute('data-ymd');
+          setDate(picked);
+          closeModal(dateModal);
+        });
+      }
+
+      calDaysGrid.appendChild(btn);
+    }
   }
+
+  if (calPrevBtn) {
+    calPrevBtn.addEventListener('click', function () {
+      viewMonth -= 1;
+      if (viewMonth < 0) { viewMonth = 11; viewYear -= 1; }
+      renderCalendar();
+    });
+  }
+  if (calNextBtn) {
+    calNextBtn.addEventListener('click', function () {
+      viewMonth += 1;
+      if (viewMonth > 11) { viewMonth = 0; viewYear += 1; }
+      renderCalendar();
+    });
+  }
+
+  if (dateTrigger && dateModal) {
+    dateTrigger.addEventListener('click', function () {
+      if (dateInput && dateInput.value) {
+        var p = dateInput.value.split('-');
+        if (p.length === 3) {
+          viewYear = Number(p[0]);
+          viewMonth = Number(p[1]) - 1;
+        }
+      } else {
+        viewYear = todayDate.getFullYear();
+        viewMonth = todayDate.getMonth();
+      }
+      renderCalendar();
+      openModal(dateModal);
+    });
+  }
+  if (dateModalClose && dateModal) {
+    dateModalClose.addEventListener('click', function () { closeModal(dateModal); });
+  }
+  if (dateClearBtn && dateModal) {
+    dateClearBtn.addEventListener('click', function () {
+      setDate('');
+      closeModal(dateModal);
+    });
+  }
+
   function visitDateLabel() {
     if (!dateInput || !dateInput.value) return '';
     var parts = dateInput.value.split('-');
@@ -243,7 +367,7 @@
 
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', function () { closeModal(modal); });
   if (modalConfirm) modalConfirm.addEventListener('click', function () { closeModal(modal); });
-  [timeModal, policyModal, modal].forEach(function (m) {
+  [dateModal, timeModal, policyModal, modal].forEach(function (m) {
     if (!m) return;
     m.addEventListener('click', function (e) {
       if (e.target === m) closeModal(m);

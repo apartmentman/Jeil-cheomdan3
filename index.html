@@ -131,7 +131,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=202612142310">
+<link rel="stylesheet" href="styles.css?v=202612142320">
 </head>
 <body>
 
@@ -337,8 +337,12 @@
           </div>
 
           <div class="f-field">
-            <label class="fl" for="dateInput">방문 희망일 <span>(선택)</span></label>
-            <input type="date" id="dateInput" name="visit_date">
+            <label class="fl" for="dateTrigger" id="dateLabel">방문 희망일 <span>(선택)</span></label>
+            <button type="button" class="time-trigger" id="dateTrigger" aria-haspopup="dialog" aria-labelledby="dateLabel dateTriggerText">
+              <span id="dateTriggerText">날짜를 선택하세요</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </button>
+            <input type="hidden" id="dateInput" name="visit_date" value="">
           </div>
 
           <div class="f-field">
@@ -409,6 +413,30 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>
     <span>관심고객등록</span>
   </a>
+</div>
+
+<!-- ================= 방문 희망일 선택 모달 ================= -->
+<div class="modal" id="dateModal" hidden>
+  <div class="modal-card modal-date" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle">
+    <button class="modal-x" id="dateModalClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="cal-nav">
+      <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="이전 달">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <h3 id="dateModalTitle" class="cal-title">2026년 12월</h3>
+      <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="다음 달">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <p class="modal-sub">방문하실 날짜를 누르면 바로 선택됩니다.</p>
+    <div class="cal-weekdays" aria-hidden="true">
+      <span class="sun">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sat">토</span>
+    </div>
+    <div class="cal-days" id="calDaysGrid" role="grid" aria-labelledby="dateModalTitle"></div>
+    <button type="button" class="time-clear" id="dateClearBtn">선택 안 함</button>
+  </div>
 </div>
 
 <!-- ================= 방문 희망시간 선택 모달 ================= -->
@@ -497,6 +525,6 @@
   </div>
 </div>
 
-<script src="script.js?v=202612142310"></script>
+<script src="script.js?v=202612142320"></script>
 </body>
 </html>

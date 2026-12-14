@@ -382,6 +382,45 @@ input[aria-invalid="true"]{border-color:#e29ba2;background:#fffafb}
 .time-trigger:focus-visible{outline:none;border-color:#8fb3e0;background:#fff;box-shadow:0 0 0 3px rgba(70,120,190,.12)}
 .time-trigger svg{width:18px;height:18px;flex:none;color:#6b7a90}
 .modal-time h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.modal-date{max-width:380px}
+.cal-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:4px;
+}
+.cal-nav-btn{
+  width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid #dbe4f0;border-radius:10px;background:#fff;
+  color:#3b4c66;cursor:pointer;transition:background .15s ease,border-color .15s ease;
+}
+.cal-nav-btn:hover:not(:disabled){background:#f3f7fd;border-color:#b9cbe2}
+.cal-nav-btn:disabled{opacity:.35;cursor:not-allowed}
+.cal-nav-btn svg{width:18px;height:18px}
+.cal-title{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.cal-weekdays{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+  margin-top:14px;padding-bottom:8px;border-bottom:1px solid #edf2f9;
+  text-align:center;font-size:12px;font-weight:700;color:#7c8ba0;
+}
+.cal-weekdays .sun{color:#e05252}
+.cal-weekdays .sat{color:#3f7fd0}
+.cal-days{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:4px;
+  margin-top:8px;
+}
+.cday{
+  aspect-ratio:1/1;min-height:38px;padding:0;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid transparent;border-radius:10px;background:none;
+  font-family:inherit;font-size:14px;font-weight:600;color:#2c3a4e;
+  cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+.cday:hover:not(:disabled){background:#f0f5fc;border-color:#c8d7eb}
+.cday:disabled{color:#c5d0de;cursor:not-allowed;background:none}
+.cday.is-empty{cursor:default}
+.cday.is-sun:not(:disabled){color:#d73838}
+.cday.is-sat:not(:disabled){color:#2b6bbd}
+.cday.is-today{font-weight:800;border-color:#b8cfea;background:#f6f9fe}
+.cday.is-selected{background:var(--navy)!important;color:#fff!important;font-weight:800;border-color:var(--navy)!important}
 .time-grid{
   display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
   margin-top:16px;
