@@ -7,7 +7,7 @@
 - 상담신청·방문예약: https://apartmentman.github.io/Jeil-cheomdan3/#contact-section
 - 주택형·평면도: https://apartmentman.github.io/Jeil-cheomdan3/#plans
 - 단지배치: https://apartmentman.github.io/Jeil-cheomdan3/#siteplan
-- 커뮤니티 시설(어린이집·B1F·1F): https://apartmentman.github.io/Jeil-cheomdan3/#community
+- 커뮤니티 시설(보육특화·B1F 주민공동시설·1F 스터디라운지): https://apartmentman.github.io/Jeil-cheomdan3/#community
 - 입지·프리미엄: https://apartmentman.github.io/Jeil-cheomdan3/#location
 
 ## 핵심 사실 (Key facts)
@@ -49,6 +49,16 @@
 - 129㎡A: https://apartmentman.github.io/Jeil-cheomdan3/images/plan-129a.jpg
 - 단지배치도: https://apartmentman.github.io/Jeil-cheomdan3/images/siteplan.jpg
 - 동·호수배치도: https://apartmentman.github.io/Jeil-cheomdan3/images/dongho.jpg
+
+## 조경·커뮤니티 이미지
+
+- 조경특화 — 국토교통부 장관 조경부문 1위(2023·2025)
+  - 잔디마당: https://apartmentman.github.io/Jeil-cheomdan3/images/landscape-lawn.jpg
+  - 테마숲정원: https://apartmentman.github.io/Jeil-cheomdan3/images/landscape-forest.jpg
+- 보육동 투시도(맘스라운지·국공립어린이집·다함께돌봄·키즈센터): https://apartmentman.github.io/Jeil-cheomdan3/images/care-building.jpg
+- 보육 4개 공간 계획(맘스라운지·국공립어린이집·다함께돌봄·키즈센터): https://apartmentman.github.io/Jeil-cheomdan3/images/care-zones.jpg
+- B1F 주민공동시설 이미지컷: images/fac-b1-library.jpg · fac-b1-fitness.jpg · fac-b1-gx.jpg · fac-b1-gdr.jpg
+- 1F 스터디라운지 이미지컷: images/fac-1f-lounge.jpg · fac-1f-center.jpg · fac-1f-reading.jpg · fac-1f-study.jpg
 
 ## 방문예약 방법
 
