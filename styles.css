@@ -85,17 +85,23 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 .hd-logo{display:flex;align-items:center;flex:none}
 .hd-logo img{height:32px;width:auto}
 
-/* 부정클릭 감시중 배지 — 헤더 밖 본문 상단 좌측 */
+/* 부정클릭 감시중 배지 — 고정 헤더 아래 좌측에 스크롤 시 따라옴 */
 .anti-bar{
-  max-width:var(--wrap);margin:0 auto;
-  padding:clamp(8px,1.4vw,12px) var(--pad) 0;
-  display:flex;align-items:center;
+  position:fixed;
+  left:clamp(12px,3vw,28px);
+  top:calc(var(--hd-h) + 8px);
+  z-index:115;
+  pointer-events:none;
 }
 .anti-badge{
   display:inline-flex;align-items:center;gap:6px;flex:none;
-  height:24px;padding:0 10px;
+  height:25px;padding:0 11px;
   border:1px solid #f2c8cd;border-radius:999px;
-  background:#fff7f8;color:var(--red);
+  background:rgba(255,247,248,.94);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 6px 14px -8px rgba(193,18,31,.45);
+  color:var(--red);
   font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
 }
 .anti-badge i{width:6px;height:6px;border-radius:50%;background:var(--red);flex:none}
@@ -120,7 +126,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   text-align:center;
   overflow:hidden;
 }
-.hero-txt{padding:clamp(16px,3.2vw,34px) var(--pad) clamp(20px,3.4vw,34px)}
+.hero-txt{padding:clamp(42px,5.5vw,52px) var(--pad) clamp(20px,3.2vw,32px)}
 .hero-mark{height:clamp(42px,6vw,58px);width:auto;margin:0 auto 14px}
 .hero h1{
   font-size:clamp(23px,4vw,40px);
@@ -145,7 +151,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .hero-cta:hover{background:#1d3557;transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(15,35,75,.9)}
 .hero-band{display:block;width:100%}
-.hero-band img{width:100%;height:auto;max-height:58vh;object-fit:cover;object-position:center 38%;display:block}
+.hero-band img{width:100%;height:auto;max-height:76vh;object-fit:cover;object-position:center top;display:block}
 
 /* ---------- 4. 핵심 요약 ---------- */
 .facts{
@@ -245,7 +251,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 .shot + .shot{margin-top:clamp(14px,2.2vw,22px)}
 
 /* 조경특화 */
-.land{max-width:900px;margin:clamp(26px,4vw,46px) auto 0;text-align:center}
+.land{max-width:900px;margin:0 auto;text-align:center}
 .land-top{
   display:inline-block;padding:9px 18px;border-radius:999px;
   background:#f3faf4;border:1px solid #d8ebdc;color:var(--green-d);
