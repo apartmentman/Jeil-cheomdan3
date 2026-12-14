@@ -18,7 +18,7 @@
     var h = parseInt(q.get('h') || '844', 10);
     var t = q.get('target');
     var src = './index.html' + (t ? '?' + q.get('cache', 'v=preview') + '#' + t : '?' + q.get('cache', 'v=preview'));
-    document.write('<iframe src="' + src + '" width="' + w + '" height="' + h + '"></iframe>');
+    document.write('<iframe scrolling="no" src="' + src + '" width="' + w + '" height="' + h + '"></iframe>');
   })();
 </script>
 </body>
