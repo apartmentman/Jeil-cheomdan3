@@ -131,7 +131,7 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 }
 .hero-cta:hover{background:#1d3557;transform:translateY(-1px);box-shadow:0 20px 34px -18px rgba(15,35,75,.9)}
 .hero-band{display:block;width:100%}
-.hero-band img{width:100%;height:auto;display:block}
+.hero-band img{width:100%;height:auto;max-height:58vh;object-fit:cover;object-position:center 38%;display:block}
 
 /* ---------- 4. 핵심 요약 ---------- */
 .facts{
@@ -149,7 +149,8 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
   content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
   width:1px;height:18px;background:var(--line);
 }
-.facts b{display:block;font-size:clamp(15px,1.9vw,20px);color:var(--ink);font-weight:800;letter-spacing:-.03em}
+.facts b{display:block;font-size:clamp(15px,1.9vw,20px);color:var(--ink);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.facts span{display:block;margin-top:2px}
 
 /* ---------- 5. 홍보관 카드 ---------- */
 .promo{padding:clamp(30px,4.6vw,52px) 0 clamp(6px,1vw,14px)}
