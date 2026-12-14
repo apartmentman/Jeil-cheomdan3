@@ -95,7 +95,9 @@ h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.03em}
 .header-inner{
   max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);
   height:var(--hd);display:flex;align-items:center;gap:28px;
+  position:relative;
 }
+.header-strip{display:none}
 .logo{display:flex;align-items:center;gap:10px;flex:none}
 .logo-img{height:30px;width:auto}
 .logo-sub{
@@ -161,7 +163,7 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45d
   position:absolute;inset:0;z-index:1;
   background:
     linear-gradient(180deg,#fff 0%,rgba(255,255,255,.97) 16%,rgba(255,255,255,.9) 30%,rgba(255,255,255,.62) 44%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 70%),
-    linear-gradient(90deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 58%);
+    linear-gradient(100deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.78) 30%,rgba(255,255,255,.34) 52%,rgba(255,255,255,0) 70%);
 }
 .hero-inner{
   position:relative;z-index:2;
@@ -200,12 +202,12 @@ body.nav-open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45d
   padding-bottom:.04em;
 }
 .hero-sub{
-  margin-top:22px;font-size:clamp(15px,1.55vw,19px);font-weight:500;
-  color:var(--ink-2);letter-spacing:-.01em;
+  margin-top:22px;font-size:clamp(15px,1.55vw,19px);font-weight:600;
+  color:#1f3557;letter-spacing:-.01em;
 }
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .hero-cta .btn{padding:17px 30px;font-size:16px}
-.hero-note{margin-top:18px;font-size:13px;color:var(--muted);letter-spacing:.01em}
+.hero-note{margin-top:18px;font-size:13px;color:#42556f;letter-spacing:.01em;font-weight:500}
 .scroll-cue{
   position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
   display:flex;flex-direction:column;align-items:center;gap:8px;
@@ -652,13 +654,26 @@ body.lb-open,body.modal-open{overflow:hidden}
 .modal-actions .btn{width:100%}
 
 /* ---------- 17. 반응형 ---------- */
+/* 상단 SMART IP 배지(좌상단 116×42, 스크립트 삽입)와 겹치지 않도록
+   폭이 좁으면 헤더를 2단(안내줄 + 메인줄)으로 운용한다 */
+@media (max-width:1440px){
+  :root{--hd:104px}
+  .header-inner{height:104px;padding-top:40px}
+  .header-strip{
+    display:block;position:absolute;top:10px;left:128px;right:var(--pad);
+    text-align:right;font-size:11.5px;font-weight:700;line-height:1.4;
+    color:var(--green-d);letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+}
 @media (max-width:1080px){
   .nav{gap:12px}
   .header-call{display:none}
   .type-jump{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width:1024px){
-  :root{--hd:64px}
+  :root{--hd:96px}
+  .header-inner{height:96px;padding-top:38px}
   .menu-btn{display:block}
   .nav{
     position:fixed;top:var(--hd);left:0;right:0;
@@ -710,7 +725,7 @@ body.lb-open,body.modal-open{overflow:hidden}
   .hero{min-height:600px}
   .hero-fade{
     background:
-      linear-gradient(180deg,#fff 0%,rgba(255,255,255,.98) 26%,rgba(255,255,255,.9) 44%,rgba(255,255,255,.5) 60%,rgba(255,255,255,0) 76%);
+      linear-gradient(180deg,#fff 0%,rgba(255,255,255,.99) 30%,rgba(255,255,255,.95) 46%,rgba(255,255,255,.74) 58%,rgba(255,255,255,.28) 70%,rgba(255,255,255,0) 84%);
   }
   .hero-inner{padding-top:52px}
   .hero h1{font-size:clamp(32px,8.6vw,44px);line-height:1.2}
