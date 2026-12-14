@@ -61,6 +61,11 @@
   if (!form) return;
 
   /* ---------------- 방문 희망일 (선택 창 + 원클릭 선택) ---------------- */
+  var WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function ymd(d) {
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
   var dateModal = document.getElementById('dateModal');
   var dateModalClose = document.getElementById('dateModalClose');
   var dateTrigger = document.getElementById('dateTrigger');
