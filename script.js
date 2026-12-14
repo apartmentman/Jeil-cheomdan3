@@ -82,34 +82,13 @@
     if (e.target === lightbox) closeLightbox();
   });
 
-  /* ---------------- 주택형 탭 ---------------- */
-  var typeTabs = Array.prototype.slice.call(document.querySelectorAll('.type-tab'));
-
-  function selectTypeTab(tab, moveFocus) {
-    typeTabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(t.getAttribute('aria-controls'));
-      if (!panel) return;
-      if (on) panel.removeAttribute('hidden');
-      else panel.setAttribute('hidden', '');
+  /* ---------------- 맨 위로 ---------------- */
+  var toTop = document.getElementById('toTop');
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    if (moveFocus) tab.focus();
   }
-  typeTabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { selectTypeTab(tab, false); });
-    tab.addEventListener('keydown', function (e) {
-      var next = null;
-      if (e.key === 'ArrowRight') next = typeTabs[(i + 1) % typeTabs.length];
-      else if (e.key === 'ArrowLeft') next = typeTabs[(i - 1 + typeTabs.length) % typeTabs.length];
-      else if (e.key === 'Home') next = typeTabs[0];
-      else if (e.key === 'End') next = typeTabs[typeTabs.length - 1];
-      if (!next) return;
-      e.preventDefault();
-      selectTypeTab(next, true);
-    });
-  });
 
   /* ---------------- 연락처 자동 포맷 ---------------- */
   function formatPhone(raw) {
@@ -464,12 +443,4 @@
   } else {
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
-
-  /* ---------------- 주택형 평면도 미리 불러오기 ---------------- */
-  window.addEventListener('load', function () {
-    Array.prototype.forEach.call(document.querySelectorAll('.type-panel[hidden] .type-plan img'), function (img) {
-      var pre = new Image();
-      pre.src = img.getAttribute('src');
-    });
-  });
 })();

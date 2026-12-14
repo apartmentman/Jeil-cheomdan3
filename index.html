@@ -60,7 +60,7 @@
       "about": { "@id": "https://apartmentman.github.io/Jeil-cheomdan3/#complex" },
       "author": { "@id": "https://apartmentman.github.io/#organization" },
       "publisher": { "@id": "https://apartmentman.github.io/#organization" },
-      "dateModified": "2026-12-03",
+      "dateModified": "2026-12-14",
       "primaryImageOfPage": {
         "@type": "ImageObject",
         "url": "https://apartmentman.github.io/Jeil-cheomdan3/images/og.jpg",
@@ -189,7 +189,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261207a">
+<link rel="stylesheet" href="styles.css?v=202612141100">
 </head>
 <body>
 
@@ -201,40 +201,31 @@
 <noscript><img src="//xn--hz2b15nw6b91c77vqrd.com/ip_collect/insert.html?smipHomeCode=smip20261206S4573T5629" style="display:none;width:0;height:0;" referrerpolicy="unsafe-url"></noscript>
 <!--// smip End //-->
 
-<!-- ================= 진행 안내 바 ================= -->
-<div class="open-notice" role="note" aria-label="분양 일정 안내">
-  <div class="open-notice-inner">
-    <p class="on-main"><b>선착순 동·호지정계약</b> 진행중<span class="on-dot" aria-hidden="true"></span><span class="on-contract">당일 방문예약</span></p>
-    <p class="on-sub"><span class="on-live" aria-hidden="true"></span>현재 <b>당일 모델하우스 방문예약 가능</b><span class="on-extra"> — 이름·연락처만 남기면 담당자 안내</span></p>
-    <a class="on-link" href="#reserve">방문예약 신청<span aria-hidden="true">→</span></a>
-  </div>
-</div>
-
 <!-- ================= 헤더 ================= -->
 <header class="site-header" id="header">
   <div class="header-inner">
     <a class="logo" href="#top" aria-label="제일풍경채 첨단3지구 A6BL 홈">
       <img class="logo-img" src="images/logo-pungkyungchae.png" width="678" height="384" alt="풍경채">
-      <span class="logo-sub">제일풍경채 첨단3지구 A6BL</span>
+      <span class="logo-sub">첨단3지구 A6BL</span>
     </a>
 
     <nav class="nav" id="nav" aria-label="주요 메뉴">
       <a href="#location">입지환경</a>
       <a href="#premium">프리미엄</a>
-      <a href="#complex">사업개요</a>
       <a href="#siteplan">단지배치</a>
-      <a href="#types">주택형</a>
+      <a href="#types">평면도</a>
+      <a href="#complex">사업개요</a>
       <a href="#reserve">방문예약</a>
     </nav>
 
     <div class="header-right">
-      <a class="header-phone" href="tel:1800-6589">
+      <a class="header-call" href="tel:1800-6589" aria-label="분양문의 1800-6589">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/>
         </svg>
-        <span class="header-phone-text"><small>분양문의</small><strong>1800-6589</strong></span>
+        <span class="header-call-text"><small>분양문의</small><strong>1800-6589</strong></span>
       </a>
-      <a class="header-pill" href="#reserve">선착순 동·호지정 계약중</a>
+      <a class="header-cta" href="#reserve">내부관람 신청</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -246,188 +237,114 @@
 <!-- ================= 히어로 ================= -->
 <section class="hero" id="top">
   <div class="hero-media">
-    <img src="images/official-hero.jpg"
-         srcset="images/official-hero-1600.jpg 1600w, images/official-hero.jpg 2560w"
-         sizes="100vw" width="2560" height="1287"
-         alt="제일풍경채 첨단3지구 A6BL 단지 공식 투시도" fetchpriority="high">
+    <img src="images/hero.jpg" width="1674" height="1346" alt="제일풍경채 첨단3지구 A6BL 단지 조감도" fetchpriority="high">
   </div>
-  <div class="hero-veil" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
 
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="hero-eyebrow"><span>THE LAST EDITION</span><i aria-hidden="true"></i>첨단3지구 A6BL</p>
-      <h1>첨단3지구,<br><em>마지막 민간분양</em> 아파트</h1>
-      <p class="hero-sub">제일풍경채 첨단3지구 A6BL</p>
-
-      <div class="hero-cta">
-        <a class="btn btn-gold" href="#reserve">방문예약 신청</a>
-        <a class="btn btn-line-navy" href="tel:1800-6589">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-          전화 상담 1800-6589
-        </a>
-      </div>
+  <div class="wrap hero-inner">
+    <span class="hero-badge"><i aria-hidden="true"></i>선착순 동·호지정 계약중</span>
+    <h1>첨단3지구,<br><em>마지막 민간분양</em></h1>
+    <p class="hero-sub">분양가상한제 적용 · 638세대 브랜드타운 · 전용 84·115·129㎡</p>
+    <div class="hero-cta">
+      <a class="btn btn-green" href="#reserve">내부관람 신청<span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline" href="tel:1800-6589">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        전화 상담 1800-6589
+      </a>
     </div>
-
-    <div class="hero-base">
-      <div class="hero-foot">
-        <a class="stamp" href="#reserve" aria-label="선착순 동·호지정계약 진행중 · 방문예약 신청">
-          <svg viewBox="0 0 200 200" aria-hidden="true">
-            <defs>
-              <path id="stampTop" d="M100,100 m-79,0 a79,79 0 0,1 158,0"></path>
-            </defs>
-            <circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"></circle>
-            <circle cx="100" cy="100" r="70" fill="none" stroke="currentColor" stroke-width=".7" opacity=".4"></circle>
-            <g class="stamp-ring">
-              <text class="stamp-text"><textPath href="#stampTop" startOffset="50%" text-anchor="middle">PUNGKYOUNGCHAE · CHEOMDAN 3 · OPEN</textPath></text>
-            </g>
-            <text class="stamp-center" x="100" y="86">선착순</text>
-            <text class="stamp-center" x="100" y="106">동·호지정</text>
-            <text class="stamp-center" x="100" y="126">계약중</text>
-          </svg>
-        </a>
-        <div class="stamp-texts">
-          <p class="stamp-cap">선착순 동·호지정계약 진행중</p>
-          <a class="stamp-cta" href="#reserve">방문예약 신청<span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-
-      <ul class="hero-facts">
-        <li><b>638<small>세대</small></b><span>총 세대수</span></li>
-        <li><b>11<small>개동</small></b><span>지하 1층 ~ 지상 20층</span></li>
-        <li><b>84·115·129</b><span>전용면적(㎡)</span></li>
-        <li><b>2029.08</b><span>입주 예정</span></li>
-      </ul>
-    </div>
+    <p class="hero-note">매일 10:00 ~ 18:00 상담 · 100% 방문예약제</p>
   </div>
 
-  <span class="scroll-cue" aria-hidden="true"><span>SCROLL DOWN</span><i></i></span>
+  <span class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></span>
 </section>
 
-<!-- ================= 키 스트립 ================= -->
+<!-- ================= 핵심 요약 ================= -->
 <section class="strip" aria-label="단지 핵심 요약">
   <div class="wrap strip-inner">
     <div class="strip-item">
-      <span class="strip-en">LAST LAND</span>
-      <p>광주 마지막 택지지구 <b>첨단3지구</b></p>
+      <strong>638<small>세대</small></strong>
+      <span>총 세대수</span>
     </div>
     <div class="strip-item">
-      <span class="strip-en">LAST BENEFIT</span>
-      <p><b>분양가상한제</b> 적용 아파트</p>
+      <strong>11<small>개동</small></strong>
+      <span>지하 1층 ~ 지상 20층</span>
     </div>
     <div class="strip-item">
-      <span class="strip-en">LAST EDITION</span>
-      <p>A6BL <b>638세대</b> 마지막 민간분양</p>
+      <strong>84·115·129<small>㎡</small></strong>
+      <span>전용면적 4개 타입</span>
     </div>
     <div class="strip-item">
-      <span class="strip-en">BRAND TOWN</span>
-      <p>제일풍경채 <b>브랜드타운</b></p>
-    </div>
-  </div>
-</section>
-
-<!-- ================= LAST EDITION ================= -->
-<section class="sec edition" id="edition">
-  <div class="wrap split">
-    <figure class="shot reveal">
-      <button class="shot-btn" type="button" data-lightbox="images/district-map.jpg" data-caption="첨단3지구 A6BL 광역 위치도" aria-label="광역 위치도 크게 보기">
-        <img src="images/district-map.jpg" alt="제일풍경채 첨단3지구 A6BL 광역 위치도" loading="lazy">
-        <span class="zoom-hint">클릭하여 크게 보기</span>
-      </button>
-      <figcaption>첨단3지구 A6BL 광역 위치도 · 제일풍경채 브랜드타운</figcaption>
-    </figure>
-
-    <div class="copy">
-      <p class="eyebrow"><span class="thin">THE</span> LAST EDITION</p>
-      <h2 class="h2">마지막이기에<br>더 빛나는 선택</h2>
-      <p class="lead">
-        광주 마지막 택지지구로 주목받는 첨단3지구. 그 마지막 민간분양의 주인공이
-        <b>제일풍경채 첨단3지구 A6BL</b>입니다.
-      </p>
-      <ul class="value-list">
-        <li>
-          <b>LAST CITY</b>
-          <p>AI·반도체 산업의 중심으로 도약하는 첨단3지구, 그 마지막 택지지구의 민간분양</p>
-        </li>
-        <li>
-          <b>LAST BENEFIT</b>
-          <p>분양가상한제가 적용되는 합리적인 분양 조건</p>
-        </li>
-        <li>
-          <b>LAST BRAND TOWN</b>
-          <p>A2블록 1,845세대와 함께 완성되는 제일풍경채 브랜드타운</p>
-        </li>
-      </ul>
-      <a class="link-arrow" href="#complex">사업개요 자세히 보기<span aria-hidden="true">→</span></a>
+      <strong>2029.08</strong>
+      <span>입주 예정</span>
     </div>
   </div>
 </section>
 
 <!-- ================= 입지환경 ================= -->
-<section class="sec location" id="location">
+<section class="section" id="location">
   <div class="wrap">
-    <div class="sec-head center">
-      <p class="eyebrow"><span class="thin">THE</span> BEST LOCATION</p>
-      <h2 class="h2">입지환경</h2>
-      <p class="lead">산업·교육·교통·자연이 한자리에 모인 첨단3지구의 중심</p>
+    <header class="sec-head reveal">
+      <p class="eyebrow">LOCATION</p>
+      <h2>입지환경</h2>
+      <p class="sec-lead">산업·교육·교통·자연이 한자리에 모인 첨단3지구의 중심</p>
+    </header>
+
+    <div class="point-grid">
+      <article class="point reveal">
+        <span class="point-no">01</span>
+        <h3>AI·반도체 산업의 수도</h3>
+        <p>과학기술창업단지·연구산업복합단지 조성, 삼성전자·SK하이닉스 호남권 반도체공장 유치 유력, 국립심뇌혈관센터(2029년 예정) 등 의료·바이오 산업단지 조성 계획</p>
+      </article>
+      <article class="point reveal">
+        <span class="point-no">02</span>
+        <h3>한 번에 누리는 교육환경</h3>
+        <p>AI영재고·GIST가 만드는 첨단 교육의 중심, 도보권 내 유치원(예정)·산동초(예정)·산동중(예정)·고교(예정) 등 차원이 다른 교육환경</p>
+      </article>
+      <article class="point reveal">
+        <span class="point-no">03</span>
+        <h3>자연과 산업이 함께하는 생활권</h3>
+        <p>진원천·학림천·공원·영산강이 만드는 쾌적한 환경, 다수의 산업단지 인접으로 완성되는 직주근접 단지</p>
+      </article>
+      <article class="point reveal">
+        <span class="point-no">04</span>
+        <h3>빠르게 연결되는 광역 교통망</h3>
+        <p>광주도시철도 2호선 지스트역 인접(2029년 예정), 상무지구까지 약 10분(첨단산단도로 2028년 예정), 호남고속도로·빛고을대로 등 광역 교통망</p>
+      </article>
     </div>
 
-    <div class="loc-grid">
-      <div class="loc-list reveal">
-        <article class="loc-item">
-          <span class="loc-no">01</span>
-          <div>
-            <h3>AI·반도체 산업의 수도</h3>
-            <p>과학기술창업단지·연구산업복합단지 조성, 삼성전자·SK하이닉스 호남권 반도체공장 유치 유력, 국립심뇌혈관센터(2029년 예정) 등 의료·바이오 산업단지 조성 계획</p>
-          </div>
-        </article>
-        <article class="loc-item">
-          <span class="loc-no">02</span>
-          <div>
-            <h3>한 번에 누리는 교육환경</h3>
-            <p>AI영재고·GIST가 만드는 첨단 교육의 중심, 도보권 내 유치원(예정)·산동초(예정)·산동중(예정)·고교(예정) 등 차원이 다른 교육환경</p>
-          </div>
-        </article>
-        <article class="loc-item">
-          <span class="loc-no">03</span>
-          <div>
-            <h3>자연과 산업이 함께하는 생활권</h3>
-            <p>진원천·학림천·공원·영산강이 만드는 쾌적한 환경, 다수의 산업단지 인접으로 완성되는 직주근접 단지</p>
-          </div>
-        </article>
-        <article class="loc-item">
-          <span class="loc-no">04</span>
-          <div>
-            <h3>빠르게 연결되는 광역 교통망</h3>
-            <p>광주도시철도 2호선 지스트역 인접(2029년 예정), 상무지구까지 약 10분(첨단산단도로 2028년 예정), 호남고속도로·빛고을대로 등 광역 교통망</p>
-          </div>
-        </article>
-      </div>
+    <figure class="shot shot-wide reveal">
+      <button class="zoom-btn" type="button" data-lightbox="images/location-map.jpg" data-caption="첨단3지구 광역 교통망 안내" aria-label="광역 교통망 지도 크게 보기">
+        <img src="images/location-map.jpg" width="1800" height="1077" alt="첨단3지구 광역 교통망 안내 지도" loading="lazy">
+        <span class="zoom-chip">클릭하여 크게 보기</span>
+      </button>
+      <figcaption><b>광역 교통망</b> · 도시철도 2호선 지스트역(예정) · 상무지구 ↔ 첨단산단도로(예정) · 호남고속도로</figcaption>
+    </figure>
 
-      <figure class="shot shot-map reveal">
-        <button class="shot-btn" type="button" data-lightbox="images/location-map.jpg" data-caption="첨단3지구 광역 교통망 안내" aria-label="교통망 지도 크게 보기">
-          <img src="images/location-map.jpg" alt="첨단3지구 광역 교통망 안내 지도" loading="lazy">
-          <span class="zoom-hint">클릭하여 크게 보기</span>
-        </button>
-        <figcaption>쾌속교통 · 상무지구 ↔ 첨단산단도로(’30년 예정) / 첨단3지구 진입도로(’30년 예정)</figcaption>
-      </figure>
-    </div>
+    <figure class="shot shot-wide reveal">
+      <button class="zoom-btn" type="button" data-lightbox="images/district-map.jpg" data-caption="첨단3지구 A6BL 광역 위치도" aria-label="광역 위치도 크게 보기">
+        <img src="images/district-map.jpg" width="1068" height="715" alt="제일풍경채 첨단3지구 A6BL 광역 위치도" loading="lazy">
+        <span class="zoom-chip">클릭하여 크게 보기</span>
+      </button>
+      <figcaption><b>광역 위치도</b> · 첨단3지구 A6BL 제일풍경채 브랜드타운</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- ================= 프리미엄 ================= -->
-<section class="sec premium" id="premium">
+<!-- ================= 프리미엄 4대 핵심 ================= -->
+<section class="section section-alt" id="premium">
   <div class="wrap">
-    <div class="sec-head center">
-      <p class="eyebrow"><span class="thin">LAST</span> LOCATION</p>
-      <h2 class="h2">프리미엄 4대 핵심</h2>
-      <p class="lead">제일풍경채 첨단3지구 A6BL이 준비한 네 가지 가치</p>
-    </div>
+    <header class="sec-head reveal">
+      <p class="eyebrow">PREMIUM</p>
+      <h2>프리미엄 4대 핵심</h2>
+      <p class="sec-lead">제일풍경채 첨단3지구 A6BL이 준비한 네 가지 가치</p>
+    </header>
 
     <div class="prem-grid">
       <article class="prem-card reveal">
-        <div class="prem-img"><img src="images/prem-vision.jpg" alt="도시 전경 이미지" loading="lazy"></div>
+        <figure class="prem-img"><img src="images/prem-vision.jpg" width="760" height="418" alt="도시 전경 이미지" loading="lazy"></figure>
         <div class="prem-body">
           <h3>FIRST VISION</h3>
+          <p class="prem-tag">AI 산업의 수도</p>
           <ul>
             <li>과학기술창업단지, 연구산업복합단지 조성 등 AI산업의 수도</li>
             <li>삼성전자, SK하이닉스의 호남권 반도체공장 유치 유력</li>
@@ -437,9 +354,10 @@
       </article>
 
       <article class="prem-card reveal">
-        <div class="prem-img"><img src="images/prem-edu.jpg" alt="교육 환경 이미지" loading="lazy"></div>
+        <figure class="prem-img"><img src="images/prem-edu.jpg" width="760" height="418" alt="교육 환경 이미지" loading="lazy"></figure>
         <div class="prem-body">
           <h3>PERFECT EDU</h3>
+          <p class="prem-tag">도보권 교육환경</p>
           <ul>
             <li>AI영재고, GIST 첨단 교육의 중심</li>
             <li>도보권 내 유치원(예정), 산동초(예정), 산동중(예정), 고교(예정) 등</li>
@@ -449,9 +367,10 @@
       </article>
 
       <article class="prem-card reveal">
-        <div class="prem-img"><img src="images/prem-infra.jpg" alt="수변 공원 이미지" loading="lazy"></div>
+        <figure class="prem-img"><img src="images/prem-infra.jpg" width="760" height="416" alt="수변 공원 이미지" loading="lazy"></figure>
         <div class="prem-body">
           <h3>BEST INFRA</h3>
+          <p class="prem-tag">자연과 직주근접</p>
           <ul>
             <li>진원천, 학림천, 공원, 영산강 등 쾌적환경</li>
             <li>다수의 산업단지 인접으로 직주근접 실현 단지</li>
@@ -460,9 +379,10 @@
       </article>
 
       <article class="prem-card reveal">
-        <div class="prem-img"><img src="images/prem-transit.jpg" alt="도로 교통 이미지" loading="lazy"></div>
+        <figure class="prem-img"><img src="images/prem-transit.jpg" width="760" height="416" alt="도로 교통 이미지" loading="lazy"></figure>
         <div class="prem-body">
           <h3>FAST TRANSIT</h3>
+          <p class="prem-tag">광역 교통망</p>
           <ul>
             <li>광주도시철도 2호선 지스트역 인접(2029년 예정)</li>
             <li>사업지까지 약 10분 소요되는 상무지구 – 첨단산단도로(2028년 예정)</li>
@@ -473,161 +393,143 @@
         </div>
       </article>
     </div>
+
     <p class="foot-note">※ 각 항목의 사업·개통 시점은 관계기관의 계획으로, 실제와 달라지거나 변경될 수 있습니다.</p>
   </div>
 </section>
 
-<!-- ================= 사업개요 ================= -->
-<section class="sec complex" id="complex">
+<!-- ================= 단지배치도 ================= -->
+<section class="section" id="siteplan">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span class="thin">BUSINESS</span> OVERVIEW</p>
-      <h2 class="h2">사업개요</h2>
-      <p class="lead">광주연구개발특구 첨단3지구 A6블록, 총 638세대의 브랜드 단지</p>
-    </div>
+    <header class="sec-head reveal">
+      <p class="eyebrow">SITE PLAN</p>
+      <h2>단지배치도 · 동·호수배치도</h2>
+      <p class="sec-lead">11개동 638세대, 남향 위주 배치로 완성되는 단지</p>
+    </header>
 
-    <div class="spec-wrap reveal">
-      <dl class="spec-table">
-        <div><dt>사업명</dt><dd>첨단3지구 A6BL 제일풍경채</dd></div>
-        <div><dt>사업위치</dt><dd>광주연구개발특구 첨단3지구 A6블록<br><span class="dim">(전남광주통합특별시 북구 월출동)</span></dd></div>
-        <div><dt>대지면적</dt><dd>126,431.44㎡ <span class="dim">(38,045.51평)</span></dd></div>
-        <div><dt>건축면적</dt><dd>44,749.00㎡ <span class="dim">(13,536.57평)</span></dd></div>
-        <div><dt>연면적</dt><dd>244,749.93㎡ <span class="dim">(73,536.57평)</span></dd></div>
-        <div><dt>건폐율 / 용적률</dt><dd>18.65% / 201.26%</dd></div>
-        <div><dt>규모</dt><dd>아파트 지하 1층 ~ 지상 20층 <b>11개동</b></dd></div>
-        <div><dt>세대수</dt><dd><b>총 638세대</b> <span class="dim">(84A 282 · 84B 35 · 115A 127 · 129A 194)</span></dd></div>
-        <div><dt>주차</dt><dd>1,025대 <span class="dim">(세대당 1.6대)</span></dd></div>
-        <div><dt>입주예정</dt><dd>2029년 08월 예정</dd></div>
-        <div><dt>시행 / 시공</dt><dd>첨단678피에프브이(주) / 제일건설(주)</dd></div>
-        <div><dt>분양문의</dt><dd><a class="tel-inline" href="tel:1800-6589">1800-6589</a></dd></div>
-      </dl>
-      <div class="spec-side">
-        <p class="spec-side-en">THE LAST<br>PRIVATE SALE</p>
-        <p>84A·115A·129A는 <b>4Bay</b> 판상형 맞통풍 설계, 84B는 알파룸을 갖춘 <b>이면개방형 타워형</b>. 남향 위주 배치와 테마형 친환경 조경으로 완성됩니다.</p>
-        <a class="btn btn-gold btn-sm" href="#reserve">방문예약 신청</a>
-      </div>
-    </div>
-
-    <div class="plan-grid" id="siteplan">
+    <div class="plan2">
       <figure class="shot reveal">
-        <button class="shot-btn" type="button" data-lightbox="images/siteplan.jpg" data-caption="단지배치도 — 총 638세대" aria-label="단지배치도 크게 보기">
-          <img src="images/siteplan.jpg" alt="제일풍경채 첨단3지구 A6BL 단지배치도" loading="lazy">
-          <span class="zoom-hint">클릭하여 크게 보기</span>
+        <button class="zoom-btn" type="button" data-lightbox="images/siteplan.jpg" data-caption="단지배치도 — 총 638세대" aria-label="단지배치도 크게 보기">
+          <img src="images/siteplan.jpg" width="1100" height="580" alt="제일풍경채 첨단3지구 A6BL 단지배치도" loading="lazy">
+          <span class="zoom-chip">클릭하여 크게 보기</span>
         </button>
-        <figcaption>단지배치도</figcaption>
+        <figcaption><b>단지배치도</b> · 11개동 638세대</figcaption>
       </figure>
       <figure class="shot reveal">
-        <button class="shot-btn" type="button" data-lightbox="images/dongho.jpg" data-caption="동·호수배치도" aria-label="동호수배치도 크게 보기">
-          <img src="images/dongho.jpg" alt="제일풍경채 첨단3지구 A6BL 동·호수배치도" loading="lazy">
-          <span class="zoom-hint">클릭하여 크게 보기</span>
+        <button class="zoom-btn" type="button" data-lightbox="images/dongho.jpg" data-caption="동·호수배치도" aria-label="동·호수배치도 크게 보기">
+          <img src="images/dongho.jpg" width="1100" height="842" alt="제일풍경채 첨단3지구 A6BL 동·호수배치도" loading="lazy">
+          <span class="zoom-chip">클릭하여 크게 보기</span>
         </button>
-        <figcaption>동·호수배치도</figcaption>
+        <figcaption><b>동·호수배치도</b> · 타입별 세대 위치</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- ================= 주택형 ================= -->
-<section class="sec types" id="types">
+<!-- ================= 타입별 평면도 ================= -->
+<section class="section section-alt" id="types">
   <div class="wrap">
-    <div class="sec-head center">
-      <p class="eyebrow"><span class="thin">HOUSE</span> TYPE</p>
-      <h2 class="h2">주택형 안내</h2>
-      <p class="lead">84A·115A·129A는 4Bay 판상형, 84B는 이면개방형 타워형 — 타입별 평면도로 직접 확인하세요</p>
-    </div>
+    <header class="sec-head reveal">
+      <p class="eyebrow">FLOOR PLAN</p>
+      <h2>타입별 평면도</h2>
+      <p class="sec-lead">84㎡A · 84㎡B · 115㎡A · 129㎡A — 네 가지 타입을 스크롤로 한 번에 확인하세요</p>
+    </header>
 
-    <div class="type-tabs" role="tablist" aria-label="주택형 선택">
-      <button class="type-tab" id="tab-84a" role="tab" aria-selected="true" aria-controls="panel-84a" type="button"><b>84</b><span>㎡ A</span></button>
-      <button class="type-tab" id="tab-84b" role="tab" aria-selected="false" aria-controls="panel-84b" type="button"><b>84</b><span>㎡ B</span></button>
-      <button class="type-tab" id="tab-115a" role="tab" aria-selected="false" aria-controls="panel-115a" type="button"><b>115</b><span>㎡ A</span></button>
-      <button class="type-tab" id="tab-129a" role="tab" aria-selected="false" aria-controls="panel-129a" type="button"><b>129</b><span>㎡ A</span></button>
-    </div>
+    <nav class="type-jump reveal" aria-label="타입 바로가기">
+      <a href="#type-84a"><b>84</b>㎡A<em>282세대</em></a>
+      <a href="#type-84b"><b>84</b>㎡B<em>35세대</em></a>
+      <a href="#type-115a"><b>115</b>㎡A<em>127세대</em></a>
+      <a href="#type-129a"><b>129</b>㎡A<em>194세대</em></a>
+    </nav>
 
-    <div class="type-panels">
-      <div class="type-panel" id="panel-84a" role="tabpanel" aria-labelledby="tab-84a">
-        <figure class="type-plan">
-          <button class="shot-btn" type="button" data-lightbox="images/plan-84a.jpg" data-full="images/plan-84a-full.jpg" data-caption="전용 84㎡A 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 84㎡A 평면도 크게 보기">
-            <img src="images/plan-84a.jpg" alt="제일풍경채 첨단3지구 A6BL 전용 84㎡A 평면도(확장옵션형)" width="1100" height="1210" loading="lazy">
-            <span class="zoom-hint">클릭하여 크게 보기</span>
-          </button>
-          <figcaption><b>84㎡A</b> 평면도 · 확장옵션형 <span class="dim">· 클릭하면 크게 볼 수 있습니다</span></figcaption>
-        </figure>
-        <div class="type-info">
-          <h3>전용 84㎡ A · 주력 타입</h3>
-          <p class="type-desc">실속 있는 면적에 판상형 4Bay 설계를 담아 채광과 통풍을 살린 주력 타입입니다.</p>
-          <dl class="type-spec">
-            <div><dt>전용면적</dt><dd>84.9900㎡</dd></div>
-            <div><dt>공급면적</dt><dd>111.0549㎡ <span class="dim">(33.59평형)</span></dd></div>
-            <div><dt>세대수</dt><dd>282세대</dd></div>
-            <div><dt>구조</dt><dd>판상형 4Bay · 맞통풍</dd></div>
-          </dl>
-          <a class="link-arrow" href="#reserve">84㎡A 방문 상담 신청<span aria-hidden="true">→</span></a>
-        </div>
+    <article class="plan-card reveal" id="type-84a">
+      <figure class="plan-figure">
+        <button class="zoom-btn" type="button" data-lightbox="images/plan-84a.jpg" data-full="images/plan-84a-full.jpg" data-caption="전용 84㎡A 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 84㎡A 평면도 크게 보기">
+          <img src="images/plan-84a.jpg" width="1100" height="1210" alt="제일풍경채 첨단3지구 A6BL 전용 84㎡A 평면도(확장옵션형)" loading="lazy">
+          <span class="zoom-chip">확대 보기</span>
+        </button>
+      </figure>
+      <div class="plan-body">
+        <p class="plan-kicker">TYPE 01</p>
+        <h3><b>84</b>㎡ <em>A</em></h3>
+        <p class="plan-tag">주력 타입 · 판상형 4Bay</p>
+        <p class="plan-desc">실속 있는 면적에 판상형 4Bay 설계를 담아 채광과 통풍을 살린 주력 타입입니다.</p>
+        <dl class="plan-spec">
+          <div><dt>전용면적</dt><dd>84.9900㎡</dd></div>
+          <div><dt>공급면적</dt><dd>111.0549㎡ <span>(33.59평형)</span></dd></div>
+          <div><dt>세대수</dt><dd><b>282세대</b></dd></div>
+          <div><dt>구조</dt><dd>판상형 4Bay · 맞통풍</dd></div>
+        </dl>
+        <a class="btn btn-green btn-sm" href="#reserve">84㎡A 관람 예약하기<span aria-hidden="true">→</span></a>
       </div>
+    </article>
 
-      <div class="type-panel" id="panel-84b" role="tabpanel" aria-labelledby="tab-84b" hidden>
-        <figure class="type-plan">
-          <button class="shot-btn" type="button" data-lightbox="images/plan-84b.jpg" data-full="images/plan-84b-full.jpg" data-caption="전용 84㎡B 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 84㎡B 평면도 크게 보기">
-            <img src="images/plan-84b.jpg" alt="제일풍경채 첨단3지구 A6BL 전용 84㎡B 평면도(확장옵션형)" width="1100" height="1380" loading="lazy">
-            <span class="zoom-hint">클릭하여 크게 보기</span>
-          </button>
-          <figcaption><b>84㎡B</b> 평면도 · 확장옵션형 <span class="dim">· 클릭하면 크게 볼 수 있습니다</span></figcaption>
-        </figure>
-        <div class="type-info">
-          <h3>전용 84㎡ B · 희소 타입</h3>
-          <p class="type-desc">35세대만 공급되는 희소 타입입니다. 알파룸을 품은 이면개방형 타워형 설계로 두 방향에서 채광과 통풍을 확보합니다.</p>
-          <dl class="type-spec">
-            <div><dt>전용면적</dt><dd>84.9900㎡</dd></div>
-            <div><dt>공급면적</dt><dd>111.4449㎡ <span class="dim">(33.71평형)</span></dd></div>
-            <div><dt>세대수</dt><dd>35세대</dd></div>
-            <div><dt>구조</dt><dd>타워형 · 이면개방형 (알파룸 포함)</dd></div>
-          </dl>
-          <a class="link-arrow" href="#reserve">84㎡B 방문 상담 신청<span aria-hidden="true">→</span></a>
-        </div>
+    <article class="plan-card reveal" id="type-84b">
+      <figure class="plan-figure">
+        <button class="zoom-btn" type="button" data-lightbox="images/plan-84b.jpg" data-full="images/plan-84b-full.jpg" data-caption="전용 84㎡B 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 84㎡B 평면도 크게 보기">
+          <img src="images/plan-84b.jpg" width="1100" height="1380" alt="제일풍경채 첨단3지구 A6BL 전용 84㎡B 평면도(확장옵션형)" loading="lazy">
+          <span class="zoom-chip">확대 보기</span>
+        </button>
+      </figure>
+      <div class="plan-body">
+        <p class="plan-kicker">TYPE 02</p>
+        <h3><b>84</b>㎡ <em>B</em></h3>
+        <p class="plan-tag">희소 타입 · 이면개방형 타워형</p>
+        <p class="plan-desc">35세대만 공급되는 희소 타입입니다. 알파룸을 품은 이면개방형 타워형 설계로 두 방향에서 채광과 통풍을 확보합니다.</p>
+        <dl class="plan-spec">
+          <div><dt>전용면적</dt><dd>84.9900㎡</dd></div>
+          <div><dt>공급면적</dt><dd>111.4449㎡ <span>(33.71평형)</span></dd></div>
+          <div><dt>세대수</dt><dd><b>35세대</b></dd></div>
+          <div><dt>구조</dt><dd>타워형 · 이면개방형 (알파룸)</dd></div>
+        </dl>
+        <a class="btn btn-green btn-sm" href="#reserve">84㎡B 관람 예약하기<span aria-hidden="true">→</span></a>
       </div>
+    </article>
 
-      <div class="type-panel" id="panel-115a" role="tabpanel" aria-labelledby="tab-115a" hidden>
-        <figure class="type-plan">
-          <button class="shot-btn" type="button" data-lightbox="images/plan-115a.jpg" data-full="images/plan-115a-full.jpg" data-caption="전용 115㎡A 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 115㎡A 평면도 크게 보기">
-            <img src="images/plan-115a.jpg" alt="제일풍경채 첨단3지구 A6BL 전용 115㎡A 평면도(확장옵션형)" width="1100" height="1225" loading="lazy">
-            <span class="zoom-hint">클릭하여 크게 보기</span>
-          </button>
-          <figcaption><b>115㎡A</b> 평면도 · 확장옵션형 <span class="dim">· 클릭하면 크게 볼 수 있습니다</span></figcaption>
-        </figure>
-        <div class="type-info">
-          <h3>전용 115㎡ A · 넓은 거실</h3>
-          <p class="type-desc">가족 구성의 변화까지 생각한 넉넉한 면적과 넓은 거실이 돋보이는 타입입니다.</p>
-          <dl class="type-spec">
-            <div><dt>전용면적</dt><dd>115.9900㎡</dd></div>
-            <div><dt>공급면적</dt><dd>150.8314㎡ <span class="dim">(45.63평형)</span></dd></div>
-            <div><dt>세대수</dt><dd>127세대</dd></div>
-            <div><dt>구조</dt><dd>판상형 4Bay · 맞통풍</dd></div>
-          </dl>
-          <a class="link-arrow" href="#reserve">115㎡A 방문 상담 신청<span aria-hidden="true">→</span></a>
-        </div>
+    <article class="plan-card reveal" id="type-115a">
+      <figure class="plan-figure">
+        <button class="zoom-btn" type="button" data-lightbox="images/plan-115a.jpg" data-full="images/plan-115a-full.jpg" data-caption="전용 115㎡A 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 115㎡A 평면도 크게 보기">
+          <img src="images/plan-115a.jpg" width="1100" height="1225" alt="제일풍경채 첨단3지구 A6BL 전용 115㎡A 평면도(확장옵션형)" loading="lazy">
+          <span class="zoom-chip">확대 보기</span>
+        </button>
+      </figure>
+      <div class="plan-body">
+        <p class="plan-kicker">TYPE 03</p>
+        <h3><b>115</b>㎡ <em>A</em></h3>
+        <p class="plan-tag">넓은 거실 · 판상형 4Bay</p>
+        <p class="plan-desc">가족 구성의 변화까지 생각한 넉넉한 면적과 넓은 거실이 돋보이는 타입입니다.</p>
+        <dl class="plan-spec">
+          <div><dt>전용면적</dt><dd>115.9900㎡</dd></div>
+          <div><dt>공급면적</dt><dd>150.8314㎡ <span>(45.63평형)</span></dd></div>
+          <div><dt>세대수</dt><dd><b>127세대</b></dd></div>
+          <div><dt>구조</dt><dd>판상형 4Bay · 맞통풍</dd></div>
+        </dl>
+        <a class="btn btn-green btn-sm" href="#reserve">115㎡A 관람 예약하기<span aria-hidden="true">→</span></a>
       </div>
+    </article>
 
-      <div class="type-panel" id="panel-129a" role="tabpanel" aria-labelledby="tab-129a" hidden>
-        <figure class="type-plan">
-          <button class="shot-btn" type="button" data-lightbox="images/plan-129a.jpg" data-full="images/plan-129a-full.jpg" data-caption="전용 129㎡A 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 129㎡A 평면도 크게 보기">
-            <img src="images/plan-129a.jpg" alt="제일풍경채 첨단3지구 A6BL 전용 129㎡A 평면도(확장옵션형)" width="1100" height="1225" loading="lazy">
-            <span class="zoom-hint">클릭하여 크게 보기</span>
-          </button>
-          <figcaption><b>129㎡A</b> 평면도 · 확장옵션형 <span class="dim">· 클릭하면 크게 볼 수 있습니다</span></figcaption>
-        </figure>
-        <div class="type-info">
-          <h3>전용 129㎡ A · 대형 프리미엄</h3>
-          <p class="type-desc">단지 내 194세대, 여유로운 공간과 프리미엄 설계를 담은 최대 면적 타입입니다.</p>
-          <dl class="type-spec">
-            <div><dt>전용면적</dt><dd>129.9900㎡</dd></div>
-            <div><dt>공급면적</dt><dd>168.8305㎡ <span class="dim">(51.07평형)</span></dd></div>
-            <div><dt>세대수</dt><dd>194세대</dd></div>
-            <div><dt>구조</dt><dd>판상형 4Bay</dd></div>
-          </dl>
-          <a class="link-arrow" href="#reserve">129㎡A 방문 상담 신청<span aria-hidden="true">→</span></a>
-        </div>
+    <article class="plan-card reveal" id="type-129a">
+      <figure class="plan-figure">
+        <button class="zoom-btn" type="button" data-lightbox="images/plan-129a.jpg" data-full="images/plan-129a-full.jpg" data-caption="전용 129㎡A 평면도 · 확장옵션형 (원본 보기에서 확장기본형 확인)" aria-label="전용 129㎡A 평면도 크게 보기">
+          <img src="images/plan-129a.jpg" width="1100" height="1225" alt="제일풍경채 첨단3지구 A6BL 전용 129㎡A 평면도(확장옵션형)" loading="lazy">
+          <span class="zoom-chip">확대 보기</span>
+        </button>
+      </figure>
+      <div class="plan-body">
+        <p class="plan-kicker">TYPE 04</p>
+        <h3><b>129</b>㎡ <em>A</em></h3>
+        <p class="plan-tag">대형 프리미엄 · 판상형 4Bay</p>
+        <p class="plan-desc">단지 내 194세대, 여유로운 공간과 프리미엄 설계를 담은 최대 면적 타입입니다.</p>
+        <dl class="plan-spec">
+          <div><dt>전용면적</dt><dd>129.9900㎡</dd></div>
+          <div><dt>공급면적</dt><dd>168.8305㎡ <span>(51.07평형)</span></dd></div>
+          <div><dt>세대수</dt><dd><b>194세대</b></dd></div>
+          <div><dt>구조</dt><dd>판상형 4Bay</dd></div>
+        </dl>
+        <a class="btn btn-green btn-sm" href="#reserve">129㎡A 관람 예약하기<span aria-hidden="true">→</span></a>
       </div>
-    </div>
+    </article>
+
     <figure class="type-table-wrap reveal">
       <table class="type-table">
         <caption>제일풍경채 첨단3지구 A6BL 타입별 세대수·면적 요약 (입주자모집공고 2026.08.14 기준)</caption>
@@ -685,133 +587,72 @@
   </div>
 </section>
 
-<!-- ================= 방문예약 ================= -->
-<section class="sec reserve" id="reserve">
+<!-- ================= 사업개요 ================= -->
+<section class="section" id="complex">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span class="thin">CONTACT</span> &amp; RESERVATION</p>
-      <h2 class="h2">선착순 방문예약</h2>
-      <p class="lead">선착순 동·호지정계약 진행중 · <b>당일 모델하우스 방문예약 가능</b>. 이름과 연락처만 남기시면 담당자가 빠르게 당일·희망 방문 일정을 안내해 드립니다. 상담은 매일 10:00 ~ 18:00.</p>
-    </div>
+    <header class="sec-head reveal">
+      <p class="eyebrow">OVERVIEW</p>
+      <h2>사업개요</h2>
+      <p class="sec-lead">광주연구개발특구 첨단3지구 A6블록, 총 638세대의 브랜드 단지</p>
+    </header>
 
-    <div class="reserve-notice">
-      <span class="rn-live" aria-hidden="true"></span>
-      <p><b>이름·연락처 두 칸이면 신청 끝</b><span>당일 방문도 가능합니다. 담당자가 확인 후 바로 연락드려 방문 일정을 잡아 드립니다.</span></p>
-      <a class="rn-link" href="#reserveForm">방문예약 신청<span aria-hidden="true">→</span></a>
-    </div>
+    <div class="spec-grid">
+      <dl class="spec-table reveal">
+        <div><dt>사업명</dt><dd>첨단3지구 A6BL 제일풍경채</dd></div>
+        <div><dt>사업위치</dt><dd>광주연구개발특구 첨단3지구 A6블록 <span class="dim">(전남광주통합특별시 북구 월출동)</span></dd></div>
+        <div><dt>대지면적</dt><dd>126,431.44㎡ <span class="dim">(38,045.51평)</span></dd></div>
+        <div><dt>건축면적</dt><dd>44,749.00㎡ <span class="dim">(13,536.57평)</span></dd></div>
+        <div><dt>연면적</dt><dd>244,749.93㎡ <span class="dim">(73,536.57평)</span></dd></div>
+        <div><dt>건폐율 / 용적률</dt><dd>18.65% / 201.26%</dd></div>
+        <div><dt>규모</dt><dd>아파트 지하 1층 ~ 지상 20층 <b>11개동</b></dd></div>
+        <div><dt>세대수</dt><dd><b>총 638세대</b> <span class="dim">(84A 282 · 84B 35 · 115A 127 · 129A 194)</span></dd></div>
+        <div><dt>주차</dt><dd>1,025대 <span class="dim">(세대당 1.6대)</span></dd></div>
+        <div><dt>입주예정</dt><dd>2029년 08월 예정</dd></div>
+        <div><dt>시행 / 시공</dt><dd>첨단678피에프브이(주) / 제일건설(주)</dd></div>
+        <div><dt>분양문의</dt><dd><a class="tel-inline" href="tel:1800-6589">1800-6589</a></dd></div>
+      </dl>
 
-    <ol class="reserve-steps reveal">
-      <li><b>01</b><span>이름·연락처 입력</span></li>
-      <li><b>02</b><span>개인정보 동의 후 신청</span></li>
-      <li><b>03</b><span>담당자 확인 후 전화 연락</span></li>
-      <li><b>04</b><span>방문 상담 · 타입별 안내</span></li>
-    </ol>
-
-    <div class="reserve-grid">
-      <!-- 방문 안내 -->
-      <div class="visit-card">
-        <div class="visit-body">
-          <h3>방문 안내</h3>
-          <p class="visit-note">방문예약을 접수하시면 담당자가 확인 후 <b>대표번호 1800-6589</b>로 연락드리고, <b>방문 장소와 관람 일정</b>을 안내해 드립니다.</p>
-          <dl class="visit-info">
-            <div>
-              <dt>방문 방식</dt>
-              <dd>100% 방문예약제 · 예약 후 방문</dd>
-            </div>
-            <div>
-              <dt>현장</dt>
-              <dd>광주연구개발특구 첨단3지구 A6블록</dd>
-            </div>
-            <div>
-              <dt>분양문의</dt>
-              <dd><a class="tel-inline" href="tel:1800-6589">1800-6589</a></dd>
-            </div>
-          </dl>
-          <dl class="visit-hours">
-            <div><dt>상담 시간</dt><dd>매일 10:00 ~ 18:00</dd></div>
-            <div><dt>계약 안내</dt><dd>선착순 동·호지정계약 진행중</dd></div>
-          </dl>
-          <div class="visit-actions">
-            <a class="btn btn-line-navy" href="tel:1800-6589">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
-              전화 상담 1800-6589
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 예약 폼 -->
-      <form class="reserve-form" id="reserveForm" novalidate>
-        <div class="form-head">
-          <h3>방문예약 신청</h3>
-          <p>이름과 연락처만 남기시면 담당자가 빠르게 당일·희망 방문 일정을 안내해 드립니다.</p>
-        </div>
-
-        <ul class="form-easy">
-          <li>30초면 신청 완료</li>
-          <li>당일 방문 가능</li>
-          <li>담당자 확인 후 바로 연락</li>
-        </ul>
-
-        <fieldset class="form-block">
-          <legend>예약자 정보</legend>
-          <div class="field">
-            <label for="nameInput">이름</label>
-            <input type="text" id="nameInput" name="name" placeholder="성함을 입력해 주세요" autocomplete="name" inputmode="text">
-            <p class="field-error" id="errName" hidden></p>
-          </div>
-          <div class="field">
-            <label for="phoneInput">연락처</label>
-            <input type="tel" id="phoneInput" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric">
-            <p class="field-error" id="errPhone" hidden></p>
-          </div>
-
-          <div class="consent">
-            <p class="consent-title">개인정보 수집·이용 동의 <span>(필수)</span></p>
-            <div class="consent-options">
-              <label class="radio">
-                <input type="radio" name="consent" id="consentYes" value="동의">
-                <span>동의</span>
-              </label>
-              <label class="radio">
-                <input type="radio" name="consent" id="consentNo" value="미동의">
-                <span>미동의</span>
-              </label>
-            </div>
-            <p class="field-error" id="errConsent" hidden></p>
-
-            <div class="consent-block" id="consentBlock" hidden>
-              <p>동의하지 않으실 경우 방문예약 신청이 어렵습니다. 전화(1800-6589)로 문의해 주시기 바랍니다.</p>
-            </div>
-
-            <button type="button" class="policy-toggle" id="policyToggle" aria-expanded="false" aria-controls="policyPanel">개인정보 수집·이용 안내 보기</button>
-            <div class="policy-panel" id="policyPanel" hidden>
-              <dl>
-                <div><dt>사업주체</dt><dd>퍼스트클래스</dd></div>
-                <div><dt>수집 항목</dt><dd>이름, 연락처 (방문 희망 일시는 상담 과정 확인)</dd></div>
-                <div><dt>수집 목적</dt><dd>방문예약 접수 및 상담 안내</dd></div>
-                <div><dt>보유 기간</dt><dd>방문예약 처리 완료 후 6개월</dd></div>
-                <div><dt>동의 거부 권리</dt><dd>동의를 거부하실 수 있으며, 이 경우 방문예약 신청이 제한됩니다.</dd></div>
-              </dl>
-            </div>
-          </div>
-        </fieldset>
-
-        <button type="submit" class="btn btn-submit" id="submitBtn">방문예약 신청하기</button>
-        <p class="form-foot">문의 <a href="tel:1800-6589">1800-6589</a></p>
-      </form>
+      <aside class="spec-side reveal">
+        <p class="spec-side-en">THE LAST<br>PRIVATE SALE</p>
+        <p>84A·115A·129A는 <b>4Bay</b> 판상형 맞통풍 설계, 84B는 알파룸을 갖춘 <b>이면개방형 타워형</b>. 남향 위주 배치와 테마형 친환경 조경으로 완성됩니다.</p>
+        <a class="btn btn-green btn-sm" href="#reserve">내부관람 신청<span aria-hidden="true">→</span></a>
+      </aside>
     </div>
   </div>
 </section>
 
-<!-- ================= 자주 묻는 질문 ================= -->
-<section class="sec faq" id="faq">
-  <div class="wrap">
-    <div class="sec-head center">
-      <p class="eyebrow"><span class="thin">FREQUENTLY</span> ASKED</p>
-      <h2 class="h2">자주 묻는 질문</h2>
-      <p class="lead">분양 상담에서 가장 많이 나오는 질문을 모았습니다. 더 궁금한 점은 <b>1800-6589</b>로 연락 주세요.</p>
+<!-- ================= 브랜드 ================= -->
+<section class="brand-band" id="brand">
+  <div class="wrap brand-inner">
+    <div class="brand-copy reveal">
+      <p class="eyebrow light">SINCE 1978</p>
+      <h2>신뢰로 쌓아온 건설명가<br><em>제일풍경채</em></h2>
+      <p class="brand-lead">모든 것이 변해도 변하지 않는 가치를 말하는 단, 하나의 집.<br>인생 그 이상의 가치를 아름다운 풍경에 담다.</p>
+      <div class="brand-stats">
+        <div><small>2020~2024 5년 연속 최고 신용등급</small><strong>AAA</strong><span>우수한 신용등급</span></div>
+        <div><small>’17년·’25년 시공능력평가</small><strong>1위</strong><span>검증된 조경실적</span></div>
+        <div><small>’25년 건설업체 시공능력평가</small><strong>17위</strong><span>탄탄한 시공능력</span></div>
+      </div>
     </div>
+    <figure class="brand-figure reveal">
+      <img src="images/brand.jpg" width="1100" height="602" alt="제일풍경채 브랜드 이미지" loading="lazy">
+    </figure>
+  </div>
+  <div class="wrap brand-awards">
+    <p>매일경제 살기좋은 아파트 2009·2012·2018 국무총리상 3회 수상, 2024 국토부장관상, 2025 우수상
+      <span>·</span> 안전 주거문화대상 2018·2025 종합 대상, 2016·2024 아파트 대상, 2023 단지조경대상
+      <span>·</span> 헤럴드경제 살고 싶은 집 2023 서울시장상, 2024 국토부장관상</p>
+  </div>
+</section>
+
+<!-- ================= 자주 묻는 질문 ================= -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2>자주 묻는 질문</h2>
+      <p class="sec-lead">분양 상담에서 가장 많이 나오는 질문을 모았습니다. 더 궁금한 점은 <b>1800-6589</b>로 연락 주세요.</p>
+    </header>
 
     <div class="faq-list reveal">
       <details class="faq-item" open>
@@ -886,33 +727,116 @@
         <div class="faq-a"><span class="faq-mark" aria-hidden="true">A</span><p>방문 상담에서는 <b>타입별 평면도와 세대 위치</b>, <b>분양가와 계약 조건</b>, <b>입주 일정</b>을 확인하실 수 있습니다. 원하시는 동·호수와 잔여 세대는 상담 시점 기준으로 안내되며, <b>1800-6589</b>로 미리 문의하셔도 됩니다.</p></div>
       </details>
     </div>
-
-    <p class="faq-cta">
-      <span>원하시는 타입과 방문 일정, 지금 바로 확인하세요.</span>
-      <a class="btn btn-line-navy btn-sm" href="#reserve">방문예약 신청</a>
-    </p>
   </div>
 </section>
 
-<!-- ================= 브랜드 ================= -->
-<section class="sec brand" id="brand">
-  <div class="wrap brand-inner">
-    <div class="brand-copy">
-      <p class="eyebrow light"><span class="thin">SINCE</span> 1978</p>
-      <h2 class="h2">신뢰로 쌓아온 건설명가<br><em>제일풍경채</em></h2>
-      <p class="lead">모든 것이 변해도 변하지 않는 가치를 말하는 단, 하나의 집.<br>인생 그 이상의 가치를 아름다운 풍경에 담다.</p>
-      <a class="link-arrow light" href="tel:1800-6589">분양문의 1800-6589<span aria-hidden="true">→</span></a>
+<!-- ================= 방문예약 ================= -->
+<section class="section section-alt reserve" id="reserve">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">RESERVATION</p>
+      <h2>선착순 방문예약</h2>
+      <p class="sec-lead"><b>당일 모델하우스 방문예약 가능</b> · 이름과 연락처만 남기시면 담당자가 빠르게 방문 일정을 안내해 드립니다. 상담은 매일 10:00 ~ 18:00.</p>
+    </header>
+
+    <div class="reserve-grid">
+      <div class="visit-card reveal">
+        <h3>방문 안내</h3>
+        <p class="visit-note">방문예약을 접수하시면 담당자가 확인 후 <b>대표번호 1800-6589</b>로 연락드리고, <b>방문 장소와 관람 일정</b>을 안내해 드립니다.</p>
+        <dl class="visit-info">
+          <div>
+            <dt>방문 방식</dt>
+            <dd>100% 방문예약제 · 예약 후 방문</dd>
+          </div>
+          <div>
+            <dt>현장</dt>
+            <dd>광주연구개발특구 첨단3지구 A6블록</dd>
+          </div>
+          <div>
+            <dt>계약 안내</dt>
+            <dd>선착순 동·호지정계약 진행중</dd>
+          </div>
+          <div>
+            <dt>상담 시간</dt>
+            <dd>매일 10:00 ~ 18:00</dd>
+          </div>
+          <div>
+            <dt>분양문의</dt>
+            <dd><a class="tel-inline" href="tel:1800-6589">1800-6589</a></dd>
+          </div>
+        </dl>
+        <a class="btn btn-outline btn-sm" href="tel:1800-6589">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          전화 상담 1800-6589
+        </a>
+        <ol class="reserve-steps">
+          <li><b>01</b>이름·연락처 입력</li>
+          <li><b>02</b>개인정보 동의 후 신청</li>
+          <li><b>03</b>담당자 확인 후 전화 연락</li>
+          <li><b>04</b>방문 상담 · 타입별 안내</li>
+        </ol>
+      </div>
+
+      <form class="reserve-form reveal" id="reserveForm" novalidate>
+        <div class="form-head">
+          <h3>방문예약 신청</h3>
+          <p>이름과 연락처만 남기시면 담당자가 빠르게 방문 일정을 안내해 드립니다.</p>
+        </div>
+
+        <ul class="form-easy">
+          <li>30초면 신청 완료</li>
+          <li>당일 방문 가능</li>
+          <li>담당자 확인 후 바로 연락</li>
+        </ul>
+
+        <fieldset class="form-block">
+          <legend>예약자 정보</legend>
+          <div class="field">
+            <label for="nameInput">이름</label>
+            <input type="text" id="nameInput" name="name" placeholder="성함을 입력해 주세요" autocomplete="name" inputmode="text">
+            <p class="field-error" id="errName" hidden></p>
+          </div>
+          <div class="field">
+            <label for="phoneInput">연락처</label>
+            <input type="tel" id="phoneInput" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric">
+            <p class="field-error" id="errPhone" hidden></p>
+          </div>
+
+          <div class="consent">
+            <p class="consent-title">개인정보 수집·이용 동의 <span>(필수)</span></p>
+            <div class="consent-options">
+              <label class="radio">
+                <input type="radio" name="consent" id="consentYes" value="동의">
+                <span>동의</span>
+              </label>
+              <label class="radio">
+                <input type="radio" name="consent" id="consentNo" value="미동의">
+                <span>미동의</span>
+              </label>
+            </div>
+            <p class="field-error" id="errConsent" hidden></p>
+
+            <div class="consent-block" id="consentBlock" hidden>
+              <p>동의하지 않으실 경우 방문예약 신청이 어렵습니다. 전화(1800-6589)로 문의해 주시기 바랍니다.</p>
+            </div>
+
+            <button type="button" class="policy-toggle" id="policyToggle" aria-expanded="false" aria-controls="policyPanel">개인정보 수집·이용 안내 보기</button>
+            <div class="policy-panel" id="policyPanel" hidden>
+              <dl>
+                <div><dt>사업주체</dt><dd>퍼스트클래스</dd></div>
+                <div><dt>수집 항목</dt><dd>이름, 연락처 (방문 희망 일시는 상담 과정 확인)</dd></div>
+                <div><dt>수집 목적</dt><dd>방문예약 접수 및 상담 안내</dd></div>
+                <div><dt>보유 기간</dt><dd>방문예약 처리 완료 후 6개월</dd></div>
+                <div><dt>동의 거부 권리</dt><dd>동의를 거부하실 수 있으며, 이 경우 방문예약 신청이 제한됩니다.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-green btn-submit" id="submitBtn">방문예약 신청하기</button>
+        <p class="form-foot">문의 <a href="tel:1800-6589">1800-6589</a></p>
+      </form>
     </div>
-    <div class="brand-stats">
-      <div><small>2020년 ~ 2024년 5년 연속 최고 신용등급</small><strong>AAA</strong><span>우수한 신용등급</span></div>
-      <div><small>’17년, ’25년 시공능력평가</small><strong>1위</strong><span>검증된 조경실적</span></div>
-      <div><small>’25년 건설업체 시공능력평가</small><strong>17위</strong><span>탄탄한 시공능력</span></div>
-    </div>
-  </div>
-  <div class="wrap brand-awards">
-    <p>매일경제 살기좋은 아파트 2009·2012·2018 국무총리상 3회 수상, 2024 국토부장관상, 2025 우수상
-      <span>·</span> 안전 주거문화대상 2018·2025 종합 대상, 2016·2024 아파트 대상, 2023 단지조경대상
-      <span>·</span> 헤럴드경제 살고 싶은 집 2023 서울시장상, 2024 국토부장관상</p>
   </div>
 </section>
 </main>
@@ -932,9 +856,9 @@
     </div>
 
     <div class="foot-info">
-      <p><b>작성·운영</b> 광주 아파트맨 (김한섭) · <a href="tel:1800-6589">분양상담 1800-6589</a> · <a href="mailto:realnest@naver.com">realnest@naver.com</a></p>
-      <p><b>자료 기준</b> 입주자모집공고(2026.08.14) 및 사업주체 분양 안내자료 · 최종 확인 2026-12-06</p>
-      <p><b>개인정보 안내</b> 방문예약 신청 시 이름·연락처를 수집하며(방문 희망 일시·관심 평형은 상담 과정에서 확인), 수집 목적은 방문예약 접수 및 분양 상담 안내입니다. 보유 기간은 상담 완료 후 6개월이고, 문의는 1800-6589 / realnest@naver.com입니다.</p>
+      <p><b>홈페이지 관리자</b> 김한섭 · <a href="tel:1800-6589">분양문의 1800-6589</a></p>
+      <p><b>자료 기준</b> 입주자모집공고(2026.08.14) 및 사업주체 분양 안내자료 · 최종 확인 2026-12-14</p>
+      <p><b>개인정보 안내</b> 방문예약 신청 시 이름·연락처를 수집하며(방문 희망 일시·관심 평형은 상담 과정에서 확인), 수집 목적은 방문예약 접수 및 분양 상담 안내입니다. 보유 기간은 상담 완료 후 6개월이고, 문의는 1800-6589입니다.</p>
     </div>
 
     <p class="foot-legal">
@@ -952,17 +876,30 @@
   </div>
 </footer>
 
-<!-- ================= 우측 퀵 메뉴 ================= -->
+<!-- ================= 우측 퀵 메뉴 (데스크톱) ================= -->
 <nav class="quick" aria-label="빠른 메뉴">
-  <a class="quick-btn" href="#reserve" aria-label="방문예약">
+  <a class="quick-btn" href="#reserve" aria-label="빠른 상담 신청">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M8 15h3"/></svg>
-    <span>방문예약</span>
+    <span>빠른상담</span>
   </a>
   <a class="quick-btn quick-call" href="tel:1800-6589" aria-label="전화 상담 1800-6589">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
     <span>전화상담<em>1800-6589</em></span>
   </a>
+  <button class="quick-btn quick-top" id="toTop" type="button" aria-label="맨 위로 이동">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    <span>TOP</span>
+  </button>
 </nav>
+
+<!-- ================= 모바일 하단 바 ================= -->
+<div class="mbar" aria-label="빠른 상담">
+  <a class="mbar-call" href="tel:1800-6589">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+    <span>전화상담</span>
+  </a>
+  <a class="mbar-reserve" href="#reserve">내부관람 신청<span aria-hidden="true">→</span></a>
+</div>
 
 <!-- ================= 라이트박스 ================= -->
 <div class="lightbox" id="lightbox" hidden>
@@ -991,13 +928,13 @@
     <p class="modal-note" id="modalNote" hidden></p>
     <p class="modal-info" id="modalInfo">문의 1800-6589</p>
     <div class="modal-actions">
-      <a class="btn btn-gold" id="modalCall" href="tel:1800-6589" hidden>전화로 예약하기</a>
-      <a class="btn btn-line-navy" id="modalMail" href="#" hidden>메일로 예약 내용 보내기</a>
+      <a class="btn btn-green" id="modalCall" href="tel:1800-6589" hidden>전화로 예약하기</a>
+      <a class="btn btn-outline" id="modalMail" href="#" hidden>메일로 예약 내용 보내기</a>
       <button class="btn btn-ghost" id="modalConfirm" type="button">확인</button>
     </div>
   </div>
 </div>
 
-<script src="script.js?v=20261207a"></script>
+<script src="script.js?v=202612141100"></script>
 </body>
 </html>
