@@ -13,7 +13,21 @@
   var f = document.getElementById('f');
   f.width = Number(p.get('w') || 1440);
   f.height = Number(p.get('h') || 900);
-  if (p.get('hash')) f.src = '../index.html#' + p.get('hash');
+
+  function go() {
+    var w = f.contentWindow;
+    var y = Number(p.get('y') || 0);
+    var hash = p.get('hash');
+    if (hash && w.document.getElementById(hash)) {
+      var t = w.document.getElementById(hash);
+      y = t.getBoundingClientRect().top + w.scrollY - 102;
+    }
+    if (y) w.scrollTo(0, y);
+  }
+  f.addEventListener('load', function () {
+    setTimeout(go, 400);
+    setTimeout(go, 1500);
+  });
 </script>
 </body>
 </html>
