@@ -61,6 +61,9 @@
     lbImg.alt = inner ? inner.alt : '';
     lbCap.textContent = btn.getAttribute('data-caption') || (inner ? inner.alt : '');
     lbOpen.href = btn.getAttribute('data-full') || src;
+    // 원본이 작아 화면에서 확대가 안 되는 이미지는 라이트박스에서 키워 보여준다
+    lbImg.classList.remove('lb-up');
+    if (lbImg.naturalWidth && lbImg.naturalWidth < window.innerWidth * 0.6) lbImg.classList.add('lb-up');
     lbTrigger = btn;
     lightbox.hidden = false;
     document.body.classList.add('lb-open');
@@ -70,6 +73,7 @@
     if (lightbox.hidden) return;
     lightbox.hidden = true;
     lbImg.removeAttribute('src');
+    lbImg.classList.remove('lb-up');
     document.body.classList.remove('lb-open');
     if (lbTrigger && lbTrigger.focus) lbTrigger.focus();
     lbTrigger = null;

@@ -356,6 +356,73 @@ body.nav-open .hdr-menu-bars i:nth-child(3){transform:translateY(-5.8px) rotate(
 .plan2 .shot:nth-child(2){max-width:980px;width:100%;margin-inline:auto}
 .plan2 .zoom-btn{background:#fff}
 
+/* ---------- 8-1. 커뮤니티 · 보육돌봄 ---------- */
+.comm{background:#f4f8f7}
+.comm-head{max-width:880px;margin:0 auto clamp(26px,4vw,44px);text-align:center}
+.comm-eyebrow{
+  display:inline-block;padding:6px 14px;border-radius:999px;
+  background:#e8f4ec;color:#1e6b3a;
+  font-size:11px;font-weight:800;letter-spacing:.14em;
+}
+.comm-title{
+  margin-top:14px;font-size:clamp(25px,3.3vw,40px);font-weight:800;
+  letter-spacing:-.045em;color:var(--ink);
+}
+.comm-title .accent-green{color:#1e6b3a}
+.comm-sub{margin-top:12px;font-size:clamp(13.5px,1.4vw,16.5px);color:var(--muted);letter-spacing:-.01em}
+
+.kids-card{
+  background:#fff;border:2px solid var(--green);border-radius:20px;overflow:hidden;
+  box-shadow:0 12px 30px rgba(15,35,75,.08);
+}
+.kids-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:13px clamp(16px,2.4vw,26px);
+  background:linear-gradient(90deg,#164a32 0%,#2e7d32 100%);color:#fff;
+}
+.kids-banner-title{font-size:clamp(14.5px,1.7vw,17px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.kids-banner-badge{
+  font-size:12px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  padding:4px 12px;border-radius:999px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.38);
+}
+.kids-body{
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);
+  gap:clamp(16px,2.4vw,26px);padding:clamp(16px,2.6vw,26px);align-items:center;
+}
+.kids-figure{margin:0;border:1px solid #dce5e1;border-radius:14px;overflow:hidden;background:#fff}
+.kids-figure .zoom-btn{border:0;border-radius:0;box-shadow:none}
+.kids-figure .zoom-chip{top:12px;bottom:auto}
+.kids-img-cap{
+  padding:8px 12px;background:var(--navy);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:-.01em;text-align:center;line-height:1.4;
+}
+.kids-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+.kids-item{
+  padding:11px 14px;border-radius:10px;
+  background:#f4faf6;border:1px solid #d5e8dc;border-left:4px solid var(--green);
+}
+.kids-item h3{font-size:15px;font-weight:800;color:#113c27;letter-spacing:-.025em;line-height:1.35}
+.kids-item p{margin-top:3px;font-size:13px;color:#425462;letter-spacing:-.01em;line-height:1.55}
+.kids-note{font-size:11.5px;color:var(--muted);line-height:1.55;letter-spacing:-.01em}
+
+.comm-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,20px);
+  margin-top:clamp(16px,2.4vw,22px);
+}
+.comm-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:#fff;border:1px solid #dde5e8;border-radius:16px;
+  box-shadow:0 6px 18px rgba(15,35,75,.05);
+}
+.comm-card .zoom-btn{flex:1;border:0;border-radius:0;box-shadow:none}
+.comm-foot{
+  padding:13px 16px 15px;border-top:1px solid #eef2f4;background:#fafcfc;
+  font-size:12.5px;color:#465766;letter-spacing:-.01em;line-height:1.55;
+}
+.comm-foot strong{display:block;font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.comm-foot span{display:block;margin-top:2px}
+
 /* ---------- 9. 평면도 (스크롤형) ---------- */
 .type-jump{
   display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
@@ -661,6 +728,8 @@ body.lb-open,body.modal-open{overflow:hidden}
 .lb-close:hover{background:rgba(255,255,255,.2)}
 .lb-figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%}
 #lbImg{max-width:94vw;max-height:78vh;width:auto;height:auto;border-radius:8px;background:#fff}
+/* 작은 원본 이미지는 라이트박스에서 화면 폭에 맞춰 키워 보여준다 */
+#lbImg.lb-up{max-width:none;width:min(94vw,1180px);max-height:none}
 #lbCap{font-size:13px;color:rgba(255,255,255,.75);text-align:center;letter-spacing:-.01em}
 .lb-open{
   flex:none;padding:11px 20px;border-radius:999px;
@@ -769,6 +838,14 @@ body.lb-open,body.modal-open{overflow:hidden}
   .strip-item:nth-child(n+3){border-top:1px solid var(--line-2)}
   .point-grid{grid-template-columns:1fr}
   .type-jump{grid-template-columns:repeat(2,1fr);gap:8px}
+  .comm-grid{grid-template-columns:1fr;gap:14px}
+  .kids-body{grid-template-columns:1fr;gap:14px;padding:14px}
+  .kids-banner{flex-direction:column;align-items:flex-start;gap:7px;padding:12px 14px}
+  .kids-banner-title{font-size:14.5px}
+  .comm-title{font-size:24px}
+  .comm-sub{font-size:13px}
+  .kids-item h3{font-size:14.5px}
+  .kids-item p{font-size:12.5px}
   .type-jump a{padding:11px 6px;font-size:14px}
   .type-jump a b{font-size:17px}
   .plan-card{padding:14px}
