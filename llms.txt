@@ -6,7 +6,8 @@
 - 사이트: https://apartmentman.github.io/Jeil-cheomdan3/
 - 상담신청·방문예약: https://apartmentman.github.io/Jeil-cheomdan3/#contact-section
 - 주택형·평면도: https://apartmentman.github.io/Jeil-cheomdan3/#plans
-- 단지배치·커뮤니티: https://apartmentman.github.io/Jeil-cheomdan3/#siteplan
+- 단지배치: https://apartmentman.github.io/Jeil-cheomdan3/#siteplan
+- 커뮤니티 시설(어린이집·B1F·1F): https://apartmentman.github.io/Jeil-cheomdan3/#community
 - 입지·프리미엄: https://apartmentman.github.io/Jeil-cheomdan3/#location
 
 ## 핵심 사실 (Key facts)
